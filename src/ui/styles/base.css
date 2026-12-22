@@ -1,0 +1,61 @@
+/* Late night at the PMO: a dark plum room, one lamp, and paper as the bright thing. One palette, day or night. */
+:root {
+  color-scheme: only dark;
+  --room: #21151b;
+  --paper: #fffaf0;
+  --cool: #f3f4f8;
+  --ink: #1b1416;
+  --lamp: #ffe9b8;
+  --soft: #cdb9bd;
+  --line: #573f47;
+  --serif: 'Literata', Georgia, serif;
+  --sans: 'Hanken Grotesk', system-ui, sans-serif;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; background: var(--room); }
+body { margin: 0; background: var(--room); color: #fbf3ee; font: 16.5px/1.45 var(--sans); overflow-x: clip; }
+h1, h2, h3, p, ul, blockquote { margin: 0; padding: 0; }
+ul { list-style: none; }
+small { font-size: 14px; }
+q { quotes: '“' '”'; }
+button { border: 0; margin: 0; padding: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; touch-action: manipulation; border-radius: 0; -webkit-tap-highlight-color: #ffe9b830; }
+button:focus-visible, summary:focus-visible, textarea:focus-visible { outline: 3px solid var(--lamp); outline-offset: 2px; }
+button:disabled { opacity: .55; cursor: default; }
+button:not(:disabled):active { filter: brightness(1.12); }
+
+.room { min-height: 100dvh; display: flex; flex-direction: column; max-width: 560px; margin: 0 auto; background: var(--room); }
+.page { flex: 1; padding: 14px 16px 24px; display: grid; gap: 16px; align-content: start; grid-template-columns: minmax(0, 1fr); }
+.desk { background: radial-gradient(130% 420px at 84% -30px, #a5794f 0, #64413a 38%, #0000 100%), linear-gradient(#3a252a, var(--room) 640px); }
+.chamber { background: linear-gradient(#352129, var(--room) 420px); }
+.oncall { background: radial-gradient(110% 340px at 50% 0, #6a4650, #0000), var(--room); }
+.scene { display: block; width: 100%; height: 176px; flex: none; }
+
+h1 { font: 600 27px/1.14 var(--serif); text-wrap: balance; }
+h1 > span { display: block; font: 400 15.5px/1.4 var(--sans); color: #f0dfd6; margin-top: 3px; }
+h2 { font: 600 17px/1.3 var(--sans); margin-bottom: 8px; }
+header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.quiet { color: var(--soft); font-size: 15px; }
+.quiet:empty { display: none; }
+.setting { color: var(--lamp); font-size: 15px; }
+.lead { font: 500 19px/1.4 var(--serif); }
+
+.main { min-height: 56px; padding: 8px 16px; border-radius: 8px; background: var(--lamp); color: var(--room); font-weight: 700; font-size: 18px; text-align: center; box-shadow: 0 0 26px #ffe9b838; }
+.main small { display: block; font-weight: 500; }
+.plain { min-height: 48px; padding: 8px 14px; border: 1.5px solid #8d7179; border-radius: 8px; text-align: center; font-weight: 600; }
+.back { justify-self: start; min-height: 44px; padding: 0 14px 0 0; color: var(--soft); font-weight: 600; }
+.back::before { content: '‹'; font-size: 22px; line-height: 0; margin-right: 7px; }
+.due { background: #1a0f14b0; color: var(--lamp); border-radius: 22px; min-height: 44px; padding: 0 15px; font-weight: 600; font-size: 15px; flex: none; }
+.term { display: inline; text-decoration: underline dotted 1.5px; text-underline-offset: 4px; color: inherit; font: inherit; padding: 8px 0; margin: -8px 0; }
+
+nav { position: sticky; bottom: 0; z-index: 10; display: grid; grid-template-columns: repeat(4, 1fr); background: #150c11; border-top: 1px solid #49333b; }
+nav button { min-height: 54px; text-align: center; color: var(--soft); font-weight: 600; font-size: 15.5px; }
+nav [aria-current] { color: var(--lamp); box-shadow: inset 0 3px 0 var(--lamp); }
+
+.veil { position: fixed; inset: 0; z-index: 30; background: #0d070ab8; display: grid; align-items: end; justify-items: center; animation: fade .16s; }
+.card { width: 100%; max-width: 560px; background: var(--paper); color: var(--ink); padding: 20px 18px 18px; display: grid; gap: 10px; animation: rise .2s ease-out; }
+.card h2 { font: 700 23px/1.15 var(--serif); margin: 0; }
+.card .main { margin-top: 6px; background: var(--room); color: var(--lamp); box-shadow: none; }
+
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { translate: 0 24px; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { *, ::before { animation: none !important; transition: none !important; } }

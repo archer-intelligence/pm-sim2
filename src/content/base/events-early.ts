@@ -85,7 +85,7 @@ export const early: GameEvent[] = [
       { id: 'step', label: '“We won’t let this drag on.”', hint: 'People like it. So does the railway, which stops talking.',
         after: 'It polls well by supper. At eight, Farida calls. “They’ve gone home,” she says. “The railway. They heard you, and they put on their coats and went home.”',
         effects: [set('rail', 'step'), say('rail', 'step', 'We won’t let this drag on.'), sup(0.7), mem('farida', 'overruled', -6, 'You told them you’d end it, so they stopped talking.'), mem('straker', 'favour', 4, 'You said you’d step in.'), mem('masny', 'lied', -4, 'You said you were neutral. Then you said you’d end it.')] },
-      { id: 'chair', label: '“I’ll sit down with both of them myself.”', hint: 'It’ll cost you a block, soon. In public.',
+      { id: 'chair', label: '“I’ll sit down with both of them myself.”', hint: 'It’ll cost you days, soon. In public.',
         after: 'The gallery actually writes it down. Farida’s voice on the phone is careful. “That could work,” she says. “If you come. If you say you’re coming and you don’t, it’s worse than if you’d said nothing.”',
         effects: [set('rail', 'chair'), say('rail', 'chair', 'I’ll sit down with both of them myself.'), sup(0.3), mem('farida', 'favour', 3, 'You offered to come to the table.'), vow('chair', 'farida', 'sit down with both sides of the rail strike.', 6, 'table', 8, ['You said you’d come to the table, and you came.', 'You told the country you’d be at the table. We had a chair for you.'], { public: true })] },
     ],

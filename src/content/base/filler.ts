@@ -4,6 +4,9 @@ import { is, num, onStrike } from './build';
 
 /** Ordinary news, for the space around the big story. */
 export const filler: Filler[] = [
+  { outlet: 'standard', lead: true, when: (s) => s.week === 10 && !is(s, 'pulled'), text: 'Homes bill goes to final vote Thursday', deck: 'The government says it has the numbers. The government’s own whip says she has a pencil.' },
+  { outlet: 'prairie', lead: true, when: (s) => s.week === 9, text: 'MPs head home to hear about it', deck: 'The House is empty for a week. The riding offices aren’t.' },
+  { outlet: 'standard', lead: true, when: (s) => s.week === 7, text: 'Four weeks out, and nobody will say how they’re voting', deck: 'The Standard asked nine Liberal MPs. Two said no comment, six said “soon”, and one hid.' },
   { outlet: 'prairie', when: (s) => s.week <= 3, text: 'Rail crews say they’re “past tired”', deck: 'The union wants to talk about rest. The railway wants to talk about pay.' },
   { outlet: 'standard', when: (s) => s.week <= 2, text: 'House returns Monday with one bill on everyone’s mind', deck: 'The Transit Homes Act faces a final vote before Easter, and the government has staked itself on it.' },
   { outlet: 'fleuve', when: (s) => !is(s, 'density', 'towns'), text: '« Six étages, monsieur ? »', deck: 'In the small towns of the Lower St. Lawrence, the homes bill has a nickname, and it isn’t polite.' },

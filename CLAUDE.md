@@ -34,14 +34,17 @@ The design is in `README.md`. Where the build stands is in `PROGRESS.md`. The ru
 
 - **v2 play link:** https://claude.ai/artifact/Qqaa1GHQXPkpSs4rT8P9Pw (slug `c10a93ea-92d8-42ca-80d9-2865ae0e7d32`). Publish every build here.
 - **v1 play link, never publish to it:** https://claude.ai/artifact/BL9DgrqvV2FCqcUFX2WCoC (slug `53a7954d-5c3f-42c8-b3fe-fa8d97a9e95b`).
-- **v1 code** is in a separate **private** repo, `archer-intelligence/pm-sim`. This repo is **public**: don't copy v1 code or docs into it unless PROGRESS.md records that the owner agreed.
+- **v1 code** is in a separate **private** repo, `archer-intelligence/pm-sim`. This repo is **public**. The owner agreed (2026-12-22) to reuse v1 pieces here: bring over only what's used, not v1 as a whole or its docs.
+- **Look:** Night. Styles in `src/ui/styles/`, original in `design/directions/night.*`.
+- **Writing:** all in `src/content/base/`. Bots in `tools/bots/`.
 
 ## Commands
 
 - `npm test`: unit tests and source rules (engine purity, 400-line limit, no `viewport-fit`)
 - `npm run build`, then `npm run size`: type check, build, first-load limit
-- `npm run phone`: after a build, opens it at 390 × 844, taps, and saves pictures to `shots/`. Needs a Claude Code cloud session, so it isn't in CI
+- `npm run phone`: after a build, plays a whole game by tapping at 390 and 360 wide, tests reload, and saves pictures to `shots/`. Needs a Claude Code cloud session, so it isn't in CI
+- `npm run balance -- 100`: plays games with each bot and prints who survives. `npx tsx tools/diagnose.ts careful 20` shows the averages behind it
 
 ## Deploying
 
-Build, run the checks above, then use `publish_files` with every file in `dist/`, the v2 slug, the live `base_version`, and `mode: "replace"`. There is no other hosting.
+Build, run the checks above, then use `publish_files` with every file in `dist/`, the v2 slug, the live `base_version`, and `mode: "replace"`. There is no other hosting. The artifact declares `db` and `user` for cloud saves; keep both.

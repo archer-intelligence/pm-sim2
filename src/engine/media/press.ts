@@ -12,7 +12,7 @@ export function publishPoll(s: GameState): Poll {
   const poll = withStream(s.rng, 'polls', (r) => {
     const firm = r.pick(FIRMS);
     const gov = Math.round(s.support + firm.lean + r.normal(0, firm.noise));
-    return { week: s.week, firm: firm.id, gov, opp: Math.round(OPINION.oppGap - gov + r.normal(0, 1)) };
+    return { week: s.week, firm: firm.id, gov, opp: Math.round(OPINION.oppGap - s.support - firm.lean / 2 + r.normal(0, 1)) };
   });
   s.polls.push(poll);
   return poll;
@@ -21,9 +21,10 @@ export function publishPoll(s: GameState): Poll {
 /** This week's papers: what happened last week, biggest first, filled out with the ordinary news. */
 export function frontPage(s: GameState, c: Content): { lead: Headline; others: Headline[] } {
   const real = s.headlines.filter((h) => h.week === s.week - 1).sort((a, b) => b.weight - a.weight);
-  const filler = c.filler.filter((f) => f.when(s)).map((f) => ({ week: s.week - 1, outlet: f.outlet, text: f.text, deck: f.deck, weight: 0 }));
+  const filler = c.filler.filter((f) => f.when(s)).sort((a, b) => Number(b.lead ?? false) - Number(a.lead ?? false)).map((f) => ({ week: s.week - 1, outlet: f.outlet, text: f.text, deck: f.deck, weight: 0 }));
   // Start the ordinary news at a different place each week, so it doesn't repeat.
-  const turned = filler.map((_, i) => filler[(i + s.week) % filler.length] as Headline);
+  const timely = c.filler.filter((f) => f.lead && f.when(s)).length;
+  const turned = [...filler.slice(0, timely), ...filler.slice(timely).map((_, i, rest) => rest[(i + s.week) % rest.length] as Headline)];
   const [lead, ...others] = [...real, ...turned];
   if (!lead) throw new Error('No news at all');
   return { lead, others: others.slice(0, 2) };

@@ -212,7 +212,8 @@ export interface Ask {
 }
 
 export interface Question { id: Id; topic: string; when?: When; weight: number; q: Text; answers: { stance: Stance; line: string; after: Text; score: number | ((s: GameState) => number); effects?: Effects }[] }
-export interface Filler { outlet: Id; when: When; text: string; deck: string }
+/** `lead` puts it ahead of the other ordinary news in the week it's about. */
+export interface Filler { outlet: Id; when: When; lead?: boolean; text: string; deck: string }
 export interface Ending { id: Id; title: string; text: Text }
 
 export interface Content {

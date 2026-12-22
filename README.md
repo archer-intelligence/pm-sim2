@@ -5,7 +5,7 @@ A single-player political simulation you play in a phone browser. You are the Pr
 
 This file is the design and build spec for **version 2, a ground-up remake**. It replaces the v1 `SPEC.md` and `PLAN.md`.
 
-**Status:** Phase 1 under way. See `PROGRESS.md`.
+**Status:** Phase 1 is built and waiting on the owner's playtest. See `PROGRESS.md`.
 
 ---
 
@@ -591,7 +591,7 @@ Rewrite the engine and the interface. **Don't throw away the research and conten
 Each phase is sized for one or two sessions and ends with something playable. **Order matters:** prove the week is fun before building breadth.
 
 ### Phase 0: Set up
-- [ ] Tag the current code `v1-final` and push the tag
+- [x] Tag the current code `v1-final` and push the tag
 - [ ] Create branch `v2`. Move `SPEC.md` and `PLAN.md` to `docs/v1/`
 - [x] Write the new `CLAUDE.md` from section 15, and `PROGRESS.md`
 - [ ] Move v1 source to `legacy/`, outside the build. Fresh project skeleton, continuous integration, deploy
@@ -601,13 +601,13 @@ Each phase is sized for one or two sessions and ends with something playable. **
 
 ### Phase 1: Ten Weeks *(the most important phase)*
 A small, complete, *good* game: ten scripted-but-reactive weeks ending in a confidence vote.
-- [ ] Three visual directions as static screens (built). Owner picks one
-- [ ] `step()`, seeded random streams, calendar, autosave
-- [ ] Memory, commitments and the record (section 5), working for real
-- [ ] The five blocks, with more requests than time
-- [ ] 12 fully written characters: 4 staff, 4 ministers, 2 backbenchers, 1 premier, the opposition leader
-- [ ] One bill, one whip sheet, one Question Period duel, one storyline (the rail strike), about 12 events
-- [ ] At least four different endings to the final vote
+- [x] Three visual directions as static screens (built). Night was chosen
+- [x] `step()`, seeded random streams, calendar, autosave
+- [x] Memory, commitments and the record (section 5), working for real
+- [x] The five blocks, with more requests than time
+- [x] 12 fully written characters: 4 staff, 4 ministers, 2 backbenchers, 1 premier, the opposition leader
+- [x] One bill, one whip sheet, one Question Period duel, one storyline (the rail strike), about 12 events
+- [x] At least four different endings to the final vote
 
 **Done when:** two playthroughs go differently for reasons the owner can explain, and the answer to "one more week?" is yes. **Do not start Phase 2 until then.**
 

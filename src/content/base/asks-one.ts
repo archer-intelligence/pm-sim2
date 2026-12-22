@@ -4,19 +4,19 @@ import { cap, chose, inc, is, mem, news, say, set, snub, sup, vow } from './buil
 export const asksOne: Ask[] = [
   {
     id: 'phones', who: 'odile', weeks: [1, 10], repeats: true,
-    label: 'Work the phones with Odile', pitch: '“An hour, you and me and the list. I’ll dial, you be charming.” You’ll learn who’s really where, and it shows people you care how they vote.',
+    label: 'Work the phones with Odile', pitch: '“A day, you and me and the list. I’ll dial, you be charming.” You’ll learn who’s really where, and it shows people you care how they vote.',
     body: (s) => `Forty-one calls. ${s.week < 6 ? 'Mostly they want to talk about their ridings, and mostly you let them.' : 'They pick up on the first ring now.'} By the end Odile has redone the sheet in pencil, and there’s less eraser on it than there was this morning.`,
     effects: (s) => [cap(1, 'A day on the phones'), ...(['devon', 'marc', 'lucille', 'hugh'] as const).slice(s.week % 4, (s.week % 4) + 1).map((id) => mem(id, 'favour', 1.6, 'You called, and it wasn’t only about the vote.'))],
   },
   {
     id: 'prep', who: 'teo', weeks: [2, 10], repeats: true, when: (s) => s.qp !== null && s.qp.at === 0,
-    label: 'Prep for Question Period', pitch: '“Give me a block and I’ll be Stroud. I do a very good Stroud.” He’ll tell you what she’ll open with, and hand you one good line for it.',
+    label: 'Prep for Question Period', pitch: '“Give me a day and I’ll be Stroud. I do a very good Stroud.” He’ll tell you what she’ll open with, and hand you one good line for it.',
     body: 'He really does do a good Stroud. He has the pause and everything. You get asked the worst version of everything for ninety minutes by a man eating noodles, and by the end the answers are shorter.',
     effects: [],
   },
   {
     id: 'carol-meet', who: 'carol', weeks: [1, 3], when: (s) => !is(s, 'office'),
-    label: 'Ten minutes about the passport office',
+    label: 'The passport office',
     pitch: (s) => (s.week === 1 ? '“You said you’d look into it. That was September 14. I’m not nagging, I just write things down.”' : '“It’s Carol again. Same thing as last time. Still have the date.”'),
     body: 'She’s brought a photograph: the counter in Marten Lake on its last day, with the lights off. “It’s two hours to the next one,” she says. “I’ve got people who’ve never been on a plane driving four hours for a form.”\n\nShe takes out a small notebook. “So. Did you look into it?”',
     choices: [

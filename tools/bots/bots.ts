@@ -42,7 +42,9 @@ function outlook(s: GameState): number {
   const margin = w.solid + 0.7 * w.leaning + 0.3 * w.wobbling - w.need;
   const people = Object.values(content.people).filter((p) => p.core).reduce((n, p) => n + knownMemories(s, p.id).reduce((m, x) => m + x.weight, 0), 0);
   const due = s.commitments.filter((p) => p.status === 'open').length;
-  return margin * 6 + people * 0.35 + Math.min(s.capital, 60) * 0.18 - due * 0.5;
+  // Nobody takes this job in order to give it away.
+  const promisedAway = s.flags.exit === true ? 25 : 0;
+  return margin * 6 - promisedAway + people * 0.35 + Math.min(s.capital, 60) * 0.18 - due * 0.5;
 }
 
 function preview(s: GameState, c: Command, depth = 1): number {
@@ -104,6 +106,6 @@ export function play(bot: BotName, seed: string, watch?: (s: GameState, c: Comma
   return s;
 }
 
-/** Still Prime Minister the morning after, whatever it cost. */
-export const survived = (s: GameState): boolean => !['election', 'resigned', 'ousted'].includes(s.ending ?? '');
+/** Still Prime Minister, and not on the way out: trading your job for the bill passes it but doesn't count. */
+export const survived = (s: GameState): boolean => !['bargain', 'election', 'resigned', 'ousted'].includes(s.ending ?? '');
 export const passed = (s: GameState): boolean => s.vote?.passed === true;

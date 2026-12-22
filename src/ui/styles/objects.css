@@ -1,0 +1,73 @@
+/* The things on the desk: phones, papers, memos, and what people say. */
+.phone { background: #0b090c; border: 2px solid #55434a; border-radius: 26px; padding: 14px; display: grid; gap: 9px; box-shadow: 0 0 34px #b9c9ff45, 0 8px 14px #0007; margin-right: 26px; }
+.phone .who { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.phone small { color: #c9c3d2; flex: none; }
+.bubble { background: #dfe5ff; color: #14131c; border-radius: 4px 18px 18px; padding: 10px 14px; font-size: 17px; line-height: 1.35; }
+
+.paper, .memo { background: var(--paper); color: var(--ink); padding: 14px 16px; display: grid; gap: 5px; box-shadow: 0 8px 18px #0008; }
+.paper { rotate: -.8deg; margin-left: 14px; }
+.paper small { font: 700 15px var(--serif); border-bottom: 1px solid #1b141655; padding-bottom: 4px; }
+.paper strong { font: 700 24px/1.1 var(--serif); }
+.paper span, .memo span { font-size: 15.5px; }
+.memo { rotate: .5deg; margin-right: 14px; background: var(--cool); }
+.memo strong { font-size: 20px; line-height: 1.2; }
+.memo.letter { background: #fdf3dc; rotate: -.4deg; }
+.memo.letter strong, .memo.newspaper strong { font-family: var(--serif); }
+.memo.newspaper { background: var(--paper); }
+.memo.newspaper strong { font-size: 27px; line-height: 1.08; }
+.door { display: flex; gap: 12px; align-items: flex-start; min-height: 48px; padding: 6px 0; }
+.door i { flex: none; width: 14px; height: 14px; margin-top: 5px; border-radius: 50%; background: var(--lamp); box-shadow: 0 0 12px 3px #ffe9b880; }
+.door b { display: block; font-size: 18px; line-height: 1.25; }
+.door span span { font-size: 15.5px; color: #ead9d6; }
+
+.days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+.days > div { min-height: 88px; padding: 7px 6px; border-radius: 4px; font-size: 13px; line-height: 1.2; overflow: hidden; hyphens: auto; overflow-wrap: anywhere; }
+.days b { display: block; font-size: 15px; margin-bottom: 3px; }
+.days .full { background: var(--paper); color: var(--ink); }
+.days .full span { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.days .open { border: 1.5px dashed #b99da3; }
+.days .vote { background: var(--lamp); color: var(--ink); font-weight: 600; }
+
+.ask { border-top: 1px solid var(--line); }
+.ask:last-child { border-bottom: 1px solid var(--line); }
+.ask > button { width: 100%; min-height: 60px; padding: 10px 0; display: grid; grid-template-columns: 1fr auto; gap: 1px 12px; align-content: center; }
+.ask > button b { line-height: 1.25; }
+.ask > button small { grid-row: 2; color: var(--soft); }
+.ask em { font-style: normal; color: var(--lamp); }
+.ask .cost { grid-column: 2; grid-row: 1 / 3; align-self: center; font-size: 14px; color: #f0dfd6; border: 1px solid #8d7179; border-radius: 14px; padding: 3px 10px; }
+.more { display: grid; gap: 9px; padding: 0 0 16px; animation: fade .16s; }
+.more > small { color: var(--soft); }
+.more > button { background: var(--paper); color: var(--ink); min-height: 50px; padding: 9px 14px; border-radius: 4px; font-weight: 700; display: grid; gap: 1px; align-content: center; }
+.more > button span { font-weight: 400; font-size: 15px; color: #5b484d; }
+.more > button small { font-weight: 600; }
+
+.speaker { margin-top: -8px; }
+.speaker b { font-size: 17px; }
+.speaker span { color: var(--soft); }
+.wave { width: 100%; fill: var(--lamp); }
+.wave rect { transform-origin: 50% 24px; animation: talk 1s ease-in-out infinite alternate; }
+@keyframes talk { from { transform: scaleY(.35); } }
+.told { display: grid; gap: 12px; font: 500 19px/1.42 var(--serif); }
+.told.phone { all: unset; display: grid; gap: 12px; font: 500 21px/1.36 var(--serif); }
+.told.text { font: 400 17.5px/1.4 var(--sans); }
+.told.text p { background: #dfe5ff; color: #14131c; border-radius: 4px 18px 18px; padding: 10px 14px; justify-self: start; }
+.told.sheet { background: var(--cool); color: var(--ink); padding: 18px 16px; font-size: 18px; box-shadow: 0 8px 18px #0008; rotate: -.3deg; }
+.told.letter { background: #fdf3dc; }
+.told.newspaper { background: var(--paper); }
+.recall { font-size: 15.5px; color: #ead9d6; border-block: 1px solid var(--line); padding: 10px 0; }
+.recall b { display: block; color: var(--lamp); font-size: 14.5px; }
+.advice { display: grid; gap: 8px; font-size: 15.5px; }
+.advice b { color: var(--lamp); margin-right: 4px; }
+.say { display: grid; gap: 10px; }
+.say button { background: var(--paper); color: var(--ink); padding: 12px 14px; min-height: 60px; display: grid; gap: 3px; border-radius: 4px; box-shadow: 0 4px 10px #0005; }
+.say b { font-size: 17.5px; line-height: 1.25; }
+.say span { font-size: 15.5px; color: #5b484d; line-height: 1.35; }
+.say small { font-weight: 600; color: #6b2f3c; }
+.say .tip { box-shadow: 0 0 0 3px var(--lamp), 0 0 26px #ffe9b870; }
+
+.marks { display: grid; gap: 9px; font-size: 15.5px; }
+.marks li { padding: 9px 12px; border-radius: 4px; background: #38252d; }
+.marks b { display: block; font-size: 14.5px; color: var(--lamp); }
+.marks .cold { background: #161017; }
+.marks .cold b { color: #d9c3ea; }
+.marks .promise { background: none; border: 1.5px dashed #b99da3; }

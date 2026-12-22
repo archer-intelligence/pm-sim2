@@ -29,7 +29,7 @@ export const asksTwo: Ask[] = [
   },
   {
     id: 'straker', who: 'straker', weeks: [3, 5], when: (s) => is(s, 'strike', 'notice') || is(s, 'strike', 'quiet') || onStrike(s),
-    label: 'A quiet word with the railway’s president', pitch: 'Helen Straker would like fifteen minutes. She doesn’t say about what. Her office offers to send a car.',
+    label: 'A quiet word with the railway’s president', pitch: 'Helen Straker would like to come by. She doesn’t say about what. Her office offers to send a car.',
     body: '“We’re very relaxed,” says Helen Straker, who is. “These things always end the same way. Four weeks, five, and then somebody in this building gets nervous.” She looks around at the building.\n\nShe hasn’t moved off her first offer, you realize, because she’s never once had to.',
     effects: [set('knowsBluff', true), mem('straker', 'favour', 1, 'You gave us fifteen minutes.'), cap(3, 'You know the railway is waiting for you to blink')],
   },
@@ -53,7 +53,7 @@ export const asksTwo: Ask[] = [
   },
   {
     id: 'winterlude', who: 'teo', weeks: [3, 4],
-    label: 'Open Winterlude', pitch: '“Skates, kids, hot chocolate. Twenty minutes. Just don’t fall. *Please* don’t fall.”',
+    label: 'Open Winterlude', pitch: '“Skates, kids, hot chocolate. One afternoon. Just don’t fall. *Please* don’t fall.”',
     body: 'You don’t fall. You’re passed by a five-year-old, then by the same five-year-old again. Someone hands you fried dough the size of a snowshoe for the cameras and it’s genuinely the best thing that happens to you in February.\n\nTeo gets his picture. In it, you’re laughing. He sends it to you without a caption.',
     effects: [sup(0.6), cap(1, 'Didn’t fall'), mem('teo', 'favour', 3, 'You did the skating.')],
   },
@@ -99,7 +99,7 @@ export const asksTwo: Ask[] = [
   },
   {
     id: 'wes-walk', who: 'wes', weeks: [5, 8],
-    label: 'Go and see Wes Tarrant', pitch: 'He’s voting no and he’s told everyone. Odile’s crossed him off. “It’s a waste of a block,” she says. “He’s a nice man, though.”',
+    label: 'Go and see Wes Tarrant', pitch: 'He’s voting no and he’s told everyone. Odile’s crossed him off. “It’s a waste of a day,” she says. “He’s a nice man, though.”',
     body: 'He makes tea. There’s a photo of a grain elevator on his wall and a photo of the same spot without it. “Ottawa told us that’d be good for us, too,” says Wes.\n\nYou don’t argue. You ask him about it, and he tells you, for most of an hour. “I’ll still be voting no,” he says at the end. “But nobody’s ever asked me *why* before. They only ask me *whether*.”',
     effects: [mem('wes', 'favour', 5, 'You had tea and asked me why.')],
   },

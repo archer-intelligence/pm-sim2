@@ -1,7 +1,7 @@
 {
   "name": "pm-sim2",
   "private": true,
-  "version": "2.0.0-phase.0",
+  "version": "2.0.0-phase.1",
   "type": "module",
   "description": "Ottawa: Prime Minister (v2)",
   "scripts": {
@@ -10,7 +10,7 @@
     "test": "vitest run",
     "build": "tsc --noEmit && vite build",
     "size": "node tools/check-size.mjs",
-    "phone": "node tools/phone-check.mjs",
+    "phone": "node tools/phone-check.mjs 390 & node tools/phone-check.mjs 360 & wait %1 && wait %2",
     "balance": "tsx tools/balance.ts"
   },
   "dependencies": {

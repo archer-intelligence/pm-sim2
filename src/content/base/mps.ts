@@ -28,7 +28,7 @@ const threaten = (id: string, name: string, spine: number, they: string): Deal =
 const LAST: Record<string, string> = Object.fromEntries(Object.values(people).map((p) => [p.id, p.name.split(' ').slice(1).join(' ')]));
 
 const push = (s: GameState, id: string): number => num(s, `push.${id}`) * THREAT.push;
-const julians = (s: GameState): number => (is(s, 'exit') ? 1.6 : 0) - 0.5 * (plot(s) - 1);
+const julians = (s: GameState): number => (is(s, 'exit') ? 7 : 0) - 0.5 * (plot(s) - 1);
 
 const seeThem = (id: string, label: string, hint: string, after: string, note: string, weight = 4): Deal => ({
   id: 'see', label, hint, block: true, after, effects: [mem(id, 'favour', weight, note)],
@@ -59,7 +59,7 @@ export const mps: Mp[] = [
       { id: 'promise', label: 'Tell him the job is his', hint: 'Soon. Not today. He’ll hold you to it.', when: (s) => !is(s, 'jobFilled') && !is(s, 'devonSure'),
         after: 'He texts back in four seconds. “Thank you, PM. You won’t regret it.” There’s a second text with a transition plan attached.',
         effects: [set('devonSure', true), vow('job.devon', 'devon', 'make him Parliamentary Secretary for Housing.', 8, 'jobDevon', 9, ['You gave me the job when you said you would.', 'You told me twice the job was mine. It wasn’t.']), mem('devon', 'promiseMade', 4, 'You told me the job was mine.')] },
-      seeThem('devon', 'Take him to a housing announcement', 'Costs a block. He’ll stand very close to the podium.', 'He knows the unit count by heart. A tenant hugs him. He looks, for a second, like someone who’d do this for free.', 'You put me at the podium in Surrey.', 3),
+      seeThem('devon', 'Take him to a housing announcement', 'Costs a day. He’ll stand very close to the podium.', 'He knows the unit count by heart. A tenant hugs him. He looks, for a second, like someone who’d do this for free.', 'You put me at the podium in Surrey.', 3),
       threaten('devon', 'Devon', 1, 'He'),
     ],
   },
@@ -70,7 +70,7 @@ export const mps: Mp[] = [
       : 'The bill says any town that takes transit money must allow six storeys near the stops. Three of her mayors have called. One cried.'),
     pull: (s) => push(s, 'lucille') + (density(s) === 'towns' ? 2.4 : density(s) === 'low' ? 0.8 : -2.2),
     deals: [
-      seeThem('lucille', 'Go and see her mayors', 'Costs a block. They’re angry, and they bake.', 'Nine mayors, one church basement, four kinds of pie. You don’t change the rule. You do listen for two hours, and Lucille watches you do it.', 'You came to Baie-des-Vents and let them yell at you.', 5),
+      seeThem('lucille', 'Go and see her mayors', 'Costs a day. They’re angry, and they bake.', 'Nine mayors, one church basement, four kinds of pie. You don’t change the rule. You do listen for two hours, and Lucille watches you do it.', 'You came to Baie-des-Vents and let them yell at you.', 5),
       threaten('lucille', 'Lucille', 2, 'She'),
     ],
   },
@@ -110,16 +110,16 @@ export const mps: Mp[] = [
     reason: (s) => (is(s, 'exit') ? 'Julian says yes, so Hugh says yes.' : plot(s) >= 4 ? 'He’s stopped sitting with you at caucus. He sits with Julian.' : 'Fine, as far as anyone knows. Reads the Halifax papers closely.'),
     pull: (s) => push(s, 'hugh') + julians(s) + Math.max(-1.5, Math.min(1, feels(s, 'mosher') * 0.14)),
     deals: [
-      seeThem('hugh', 'Ask him to dinner', 'Costs a block. He’ll tell Julian what you ordered.', 'He orders the lobster and tells you, without quite telling you, that he’d rather not have to choose. “Nobody’s asked me to yet,” he says. Yet.', 'You took me to dinner and didn’t ask for anything.', 4),
+      seeThem('hugh', 'Ask him to dinner', 'Costs a day. He’ll tell Julian what you ordered.', 'He orders the lobster and tells you, without quite telling you, that he’d rather not have to choose. “Nobody’s asked me to yet,” he says. Yet.', 'You took me to dinner and didn’t ask for anything.', 4),
       threaten('hugh', 'Hugh', 1, 'He'),
     ],
   },
   {
     id: 'simone', riding: 'Don Ravine', base: 2.6, spine: 2,
-    reason: (s) => (is(s, 'exit') ? 'Already measuring for curtains on Julian’s behalf.' : plot(s) >= 4 ? 'Her calls are going to voicemail. Her assistant is very polite about it.' : 'Loyal to the government. Loyal to Julian first.'),
+    reason: (s) => (is(s, 'exit') ? 'Julian told her it’s a yes, so it’s a yes. She’s already measuring for curtains on his behalf.' : plot(s) >= 4 ? 'Her calls are going to voicemail. Her assistant is very polite about it.' : 'Loyal to the government. Loyal to Julian first.'),
     pull: (s) => push(s, 'simone') + julians(s),
     deals: [
-      seeThem('simone', 'Ask what she actually wants', 'Costs a block. Few people do.', '“A department,” she says, before you’ve sat down. Then she laughs, and tells you about her riding for an hour, and doesn’t mention Julian once.', 'You asked what I wanted. Nobody asks.', 4),
+      seeThem('simone', 'Ask what she actually wants', 'Costs a day. Few people do.', '“A department,” she says, before you’ve sat down. Then she laughs, and tells you about her riding for an hour, and doesn’t mention Julian once.', 'You asked what I wanted. Nobody asks.', 4),
       threaten('simone', 'Simone', 2, 'She'),
     ],
   },

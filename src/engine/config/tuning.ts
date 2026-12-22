@@ -41,11 +41,11 @@ export const HOUSE = {
   restlessMax: 12,
   solid: 2,
   leaning: 0.4,
-  lost: -3.2,
+  lost: -4,
   /** On the day: how much an MP's mood can move, and the band in which they stay home. */
   dayNoise: 1,
   absentBand: 0.7,
-  estimateNoise: 1.5,
+  estimateNoise: 1.1,
   estimateNoiseSharp: 0.35,
 } as const;
 
