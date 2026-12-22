@@ -100,6 +100,20 @@ export function createRng(state: RngState | string): Rng {
   return rng;
 }
 
+/** One number that belongs to a name for the whole game, like how a certain MP feels about a certain law.
+ *  Only ever a function of its key, so remembering the last few thousand changes nothing but the speed. */
+const known = new Map<string, number>();
+export function fixed(key: string, how: 'even' | 'normal'): number {
+  const id = `${how}/${key}`;
+  const had = known.get(id);
+  if (had !== undefined) return had;
+  const r = createRng(key);
+  const v = how === 'even' ? r.next() : r.normal();
+  if (known.size > 20000) known.clear();
+  known.set(id, v);
+  return v;
+}
+
 function rotl(x: number, k: number): number {
   return (x << k) | (x >>> (32 - k));
 }

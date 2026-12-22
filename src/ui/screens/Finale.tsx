@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { knownMemories, relation, relationWord, weightNow } from '../../engine/memory/memory';
 import { textOf } from '../../engine/core/effects';
 import { HOUSE } from '../../engine/config/tuning';
+import { GOVERNS } from '../../engine/term/mandate';
 import type { GameState, VoteRow } from '../../engine/types';
 import { content } from '../../game';
 import { cx, firstName, nameOf, Prose, quoted } from '../parts/bits';
@@ -64,13 +65,15 @@ export function Vote() {
 
 export function Fallen() {
   const act = useUi((u) => u.act);
+  const s = useGame();
+  const chief = firstName(content.term.advisors.chief.who(s));
   return (
     <main className="room page oncall">
       <p className="setting">Your office, 8:15 p.m.</p>
       <h1>You’ve lost the House</h1>
-      <div className="told"><Prose>{'“There are two doors, Prime Minister,” says Hollis. They’ve brought the chart. They don’t unroll it.\n\nBernie’s by the window. “I can have a plane ready by six,” she says. “Or I can have a statement ready by nine. I’ve written both.”'}</Prose></div>
+      <div className="told"><Prose>{`“There are two doors, Prime Minister,” says Hollis. They’ve brought the chart. They don’t unroll it.\n\n${chief}’s by the window. “I can have a plane ready by six. Or I can have a statement ready by nine. I’ve written both.”`}</Prose></div>
       <div className="say">
-        <button type="button" onClick={() => act({ type: 'fallen', choice: 'election' })}><b>Go to Rideau Hall and ask for an election</b><span>Let the country settle it. You’re behind, and nobody has knocked on a door yet.</span></button>
+        <button type="button" onClick={() => act({ type: 'fallen', choice: 'election' })}><b>Go to Rideau Hall and ask for an election</b><span>Let the country settle it. {s.term ? 'You didn’t pick the day, and everyone will know it.' : 'You’re behind, and nobody has knocked on a door yet.'}</span></button>
         <button type="button" onClick={() => act({ type: 'fallen', choice: 'resign' })}><b>Resign, and let someone else try</b><span>You go. The government might not have to.</span></button>
       </div>
     </main>
@@ -79,7 +82,9 @@ export function Fallen() {
 
 export function Ending() {
   const s = useGame();
-  const { quit, open } = useUi();
+  const { quit, open, act } = useUi();
+  const goesOn = GOVERNS.includes(s.ending ?? '');
+  const [stop, setStop] = useState(!goesOn);
   const e = content.endings[s.ending ?? ''];
   if (!e) return null;
   const core = Object.values(content.people).filter((p) => p.core);
@@ -92,6 +97,14 @@ export function Ending() {
         <div className="told"><Prose>{textOf(e.text, s)}</Prose></div>
         {s.vote && <p className="quiet">Final vote: {s.vote.yeas} to {s.vote.nays}.</p>}
         {s.vote && <section><h2>What it came down to</h2><ul className="why">{s.vote.rows.map((r) => <li key={r.mp} className={r.vote}><b>{nameOf(r.mp)} {DID[r.vote]}</b><span>{whyVoted(s, r)}</span></li>)}</ul></section>}
+        {!stop && (
+          <>
+            <p className="lead">It’s one vote. The next election’s in October 2029, and until then the country is yours to run, if they let you.</p>
+            <button type="button" className="main" onClick={() => act({ type: 'govern' })}>Keep governing<small>Everyone keeps what they remember</small></button>
+            <button type="button" className="plain" onClick={() => setStop(true)}>Leave it here, and see how it’s remembered</button>
+          </>
+        )}
+        {stop && <>
         <section><h2>What lasted</h2><ul className="lasted">{content.legacy(s).map((l) => <li key={l}>{l}</li>)}</ul></section>
         <section className="folk epilogue">
           <h2>What they remember</h2>
@@ -102,7 +115,9 @@ export function Ending() {
         </section>
         {secrets.length > 0 && <section><h2>What they never told you</h2><ul className="memories">{secrets.map((m) => <li key={m.id} className="cold"><q>{quoted(m.note)}</q><small>{nameOf(m.who)}, week {m.week}</small></li>)}</ul></section>}
         <section><h2>What you couldn’t see</h2><p>On the last day, the country really stood at {s.support.toFixed(1)}% for you. {s.support < 34.5 ? 'That’s why the quiet ones in the back row were nervous.' : 'That was enough to keep the quiet ones in the back row quiet.'}</p></section>
+        {goesOn && <button type="button" className="plain" onClick={() => act({ type: 'govern' })}>Keep governing after all</button>}
         <button type="button" className="main" onClick={quit}>Back to January</button>
+        </>}
       </div>
     </main>
   );

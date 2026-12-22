@@ -7,6 +7,7 @@ import { useUi } from './ui/store';
 import './ui/styles/base.css';
 import './ui/styles/objects.css';
 import './ui/styles/screens.css';
+import './ui/styles/term.css';
 
 /** The Claude viewer reloads open pages when a new build arrives; this carries the game across. */
 interface Hot { snapshot(fn: () => unknown): void; ready?(fn: (data: unknown) => void): void; data?: unknown }

@@ -2,10 +2,13 @@ import { useEffect, useState } from 'react';
 import { glossary, type Term } from '../../content/base/glossary';
 import { cloudSave, cloudStatus, onCloudStatus } from '../../persistence/cloud';
 import { exportText, parseSave, SLOT_IDS } from '../../persistence/saves';
-import { ago, dueIn, firstName, T } from '../parts/bits';
+import { ago, dateOf, dueIn, firstName, T } from '../parts/bits';
 import { useGame, useUi } from '../store';
+import { saveLabel } from './Start';
 
 const HOW = ['Each week, people want your time. You have five days. Pick who gets them.', 'Everyone you turn down notices, and everyone you promise something to writes down the date.', 'On March 25 the House votes on your bill. If it fails and it’s still a confidence vote, so do you.'];
+
+const HOW_LATER = ['Each season, pick three things it’s for. They go first in the House. Whatever you don’t pick gets worse by itself.', 'Write bills, count votes, and see to the people who are wobbling. A bill needs two votes in the House, a committee and the Senate, and then months before anybody feels it.', 'Quiet weeks fold together. You only stop for the ones that need you.', 'You’re out if you lose a money vote, if your own caucus votes you out, or if the country does, by October 2029.'];
 
 export function Menu() {
   const s = useGame();
@@ -19,21 +22,21 @@ export function Menu() {
         <h1>What you’ve promised</h1>
         <ul className="vows">
           {live.map((p) => <li key={p.id} className="open"><b>{firstName(p.to)}</b> To {p.text} <small>{dueIn(s, p.due)}</small></li>)}
-          {past.map((p) => <li key={p.id + p.week} className={p.status}><b>{firstName(p.to)}</b> To {p.text} <small>{p.status}</small></li>)}
+          {past.slice(-12).reverse().map((p) => <li key={p.id + p.week} className={p.status}><b>{firstName(p.to)}</b> To {p.text} <small>{p.status}</small></li>)}
         </ul>
       </section>
       <section>
         <h2><T t="capital">Political capital</T>: {s.capital}</h2>
-        <ul className="ledger">{[...s.changes].reverse().slice(0, 8).map((c, i) => <li key={i}><b>{c.by > 0 ? `+${c.by}` : `−${-c.by}`}</b> {c.why} <small>week {c.week}</small></li>)}</ul>
+        <ul className="ledger">{[...s.changes].reverse().slice(0, 8).map((c, i) => <li key={i}><b>{c.by > 0 ? `+${c.by}` : `−${-c.by}`}</b> {c.why} <small>{s.term ? dateOf(c.week) : `week ${c.week}`}</small></li>)}</ul>
       </section>
       <section>
         <h2>What you’ve said out loud</h2>
-        <ul className="said">{[...s.record].reverse().map((r) => <li key={r.id}><q>{r.line}</q> <small>{ago(s, r.week)}</small></li>)}</ul>
+        <ul className="said">{[...s.record].reverse().slice(0, 20).map((r) => <li key={r.id}><q>{r.line}</q> <small>{ago(s, r.week)}</small></li>)}</ul>
       </section>
       <Saves />
       <section>
         <h2>How this works</h2>
-        {HOW.map((l) => <p key={l}>{l}</p>)}
+        {(s.term ? HOW_LATER : HOW).map((l) => <p key={l}>{l}</p>)}
         <p className="terms">{(Object.keys(glossary) as Term[]).map((k) => <T key={k} t={k}>{glossary[k].word}</T>)}</p>
       </section>
       <button type="button" className="plain" onClick={quit}>Leave for the start screen</button>
@@ -72,7 +75,7 @@ function Saves() {
       <p><b>Cloud:</b> {cloudLine}</p>
       <div className="opts">
         <button type="button" onClick={() => void cloudSave(s)} disabled={cloud.state === 'saving' || cloud.state === 'connecting'}>Save to the cloud now</button>
-        {SLOT_IDS.filter((id) => id !== 'autosave').map((id) => { const m = saves[id]; return <button key={id} type="button" onClick={() => void save(id)}>Save {id.slice(-1)}<small>{m ? `Replaces week ${m.week}` : 'Empty'}</small></button>; })}
+        {SLOT_IDS.filter((id) => id !== 'autosave').map((id) => { const m = saves[id]; return <button key={id} type="button" onClick={() => void save(id)}>Save {id.slice(-1)}<small>{m ? `Replaces ${saveLabel(m).toLowerCase()}` : 'Empty'}</small></button>; })}
       </div>
       <p className="quiet" role="status">{message}</p>
       <details>

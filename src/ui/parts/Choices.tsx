@@ -10,6 +10,7 @@ export function Choices({ list, pick }: { list: Choice[]; pick: (id: string) => 
         <button key={c.id} type="button" disabled={!allowed(s, c)} onClick={() => pick(c.id)}>
           <b>{c.label}</b>
           <span>{c.hint}</span>
+          {c.gamble && <small>Could go either way</small>}
           {c.capital && <small>{allowed(s, c) ? `Costs ${c.capital} of your ${s.capital} political capital` : `Needs ${c.capital} political capital. You have ${s.capital}.`}</small>}
         </button>
       ))}

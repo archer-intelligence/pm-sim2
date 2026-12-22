@@ -1,0 +1,127 @@
+/* Everything after the first winter: the House as a room, bills, the cabinet table, election night. */
+/* Party colours, used for parties and nothing else. The words next to them always say it too. */
+.p { --c: #b5a9ad; background: var(--c); }
+rect.LPC, .p.LPC { --c: #ea4a43; fill: var(--c); }
+rect.CPC, .p.CPC { --c: #5b8bee; fill: var(--c); }
+rect.BQ, .p.BQ { --c: #7fd0ea; fill: var(--c); }
+rect.NDP, .p.NDP { --c: #f29a3f; fill: var(--c); }
+rect.GPC, .p.GPC { --c: #6dbf69; fill: var(--c); }
+rect.IND, .p.IND { --c: #b5a9ad; fill: var(--c); }
+rect.VAC { fill: none; stroke: #8d7179; stroke-width: 1; }
+.p.VAC { background: none; border: 1px solid #8d7179; }
+.chamber-map { width: 100%; display: block; overflow: visible; }
+.chamber-map path { stroke: var(--line); stroke-dasharray: 2 5; fill: none; }
+.chamber-map rect.solid { fill: var(--lamp); filter: drop-shadow(0 0 2px #ffe9b8a0); }
+rect.dim { fill-opacity: .42; }
+rect.dim.away { fill-opacity: 0; stroke: var(--c); stroke-width: 1; stroke-opacity: .7; }
+
+.wide { width: 100%; }
+.stick { position: sticky; bottom: 0; z-index: 5; margin: 0 -16px -24px; padding: 12px 16px 16px; background: linear-gradient(#0000, var(--room) 34%); display: grid; }
+.stick .main:disabled { opacity: 1; background: #5b464c; color: #f0dfd6; box-shadow: none; }
+
+/* Things you can choose, on paper */
+.picks { display: grid; gap: 10px; }
+.picks button { background: #38252d; padding: 12px 14px; min-height: 60px; border-radius: 4px; display: grid; gap: 3px; box-shadow: inset 0 0 0 1px var(--line); }
+.picks button b { font-size: 17.5px; line-height: 1.25; }
+.picks button span { font-size: 15.5px; line-height: 1.35; color: #ead9d6; }
+.picks button small { color: var(--soft); line-height: 1.35; }
+.picks .on { background: var(--paper); color: var(--ink); box-shadow: 0 0 0 3px var(--lamp), 0 0 26px #ffe9b850; }
+.picks .on span, .picks .on small { color: #5b484d; }
+.picks.small { grid-template-columns: 1fr 1fr; }
+.picks.small button { align-content: start; padding: 10px 12px; }
+.picks.small span { font-size: 14.5px; }
+.measure { display: grid; gap: 4px; }
+.measure p { font-size: 15.5px; line-height: 1.35; }
+.measure i { font-style: normal; font-weight: 700; }
+.measure small { line-height: 1.35; margin-top: 2px; }
+.billpage .measure { padding: 11px 0; border-top: 1px solid var(--line); }
+.billpage .measure small { color: var(--soft); }
+.verdict { display: grid; gap: 8px; }
+.switch { display: flex; gap: 14px; align-items: center; min-height: 60px; width: 100%; padding: 8px 0; }
+.switch > i { flex: none; width: 50px; height: 30px; border-radius: 15px; background: #150c11; border: 1.5px solid #8d7179; position: relative; }
+.switch > i::after { content: ''; position: absolute; left: 3px; top: 3px; width: 21px; height: 21px; border-radius: 50%; background: #b99da3; transition: translate .16s; }
+.switch.on > i { background: var(--lamp); }
+.switch.on > i::after { translate: 20px 0; background: var(--room); }
+.switch b, .switch small { display: block; }
+.switch small { color: var(--soft); line-height: 1.35; }
+.call { display: grid; gap: 6px; }
+
+/* The desk */
+.montage { background: #150c11b0; padding: 13px 15px; border-radius: 4px; }
+.montage h2 { font: 600 19px/1.2 var(--serif); }
+.montage ul { display: grid; gap: 7px; font-size: 15.5px; }
+.montage em { font-style: normal; font-weight: 600; color: var(--lamp); }
+.memo.order { background: #eef1ea; border-left: 7px solid #3c5a49; }
+.memo.order strong { font-family: var(--serif); }
+.tap { width: 100%; display: grid; gap: 3px; min-height: 56px; border-left: 4px solid var(--lamp); }
+.tap b { font-size: 17px; }
+.cost.did { background: var(--lamp); color: var(--room) !important; border-color: var(--lamp) !important; font-weight: 700; }
+.cost.cold { color: #d9c3ea !important; }
+.more > .second { background: none; color: inherit; box-shadow: inset 0 0 0 1.5px #b99da3; }
+.more > .second span { color: #ead9d6; }
+.more .term { justify-self: start; background: none; min-height: 44px; color: inherit; padding: 0; font-weight: 500; }
+.more .why { margin-top: 2px; }
+.lastseason { display: grid; gap: 4px; font-size: 15.5px; }
+.lastseason .kept { color: var(--lamp); }
+.lastseason .broken { color: #d9c3ea; }
+
+/* The Order Paper */
+.billrow { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 7px 10px; padding: 13px 0; border-top: 1px solid var(--line); align-items: baseline; }
+.billrow b { font: 600 18px/1.25 var(--serif); }
+.billrow small { color: var(--soft); }
+.billrow > span, .billrow .track { grid-column: 1 / -1; }
+.billrow > span { font-size: 15.5px; color: #ead9d6; }
+.billrow.ready > span { color: var(--lamp); font-weight: 600; }
+.billrow + .main { margin-top: 12px; }
+.track { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1.05fr 1fr 1.42fr .85fr .95fr .7fr; gap: 4px; }
+.track li { font-size: 12.5px; line-height: 1.2; padding-top: 5px; border-top: 4px solid #4b363e; color: #a98f96; }
+.track .past { border-color: #a98a63; color: var(--soft); }
+.track .now { border-color: var(--lamp); color: var(--lamp); font-weight: 700; }
+.standing { display: grid; gap: 8px; }
+.standing h2 { margin: 0; }
+.standing ul { display: grid; gap: 14px; margin-top: 4px; }
+.standing li { display: grid; grid-template-columns: 14px 1fr; gap: 8px; }
+.standing li > i { margin-top: 5px; }
+.standing li div { display: grid; gap: 5px; }
+.standing li span { font-size: 15.5px; color: #ead9d6; }
+.standing small { display: block; font-weight: 500; }
+.offers { gap: 8px !important; }
+.offers button { background: var(--paper); color: var(--ink); min-height: 50px; padding: 9px 13px; border-radius: 4px; display: grid; gap: 1px; }
+.offers button span { color: #5b484d !important; }
+.offers small { color: #6b2f3c; font-weight: 600 !important; }
+.plain small { display: block; font-weight: 400; color: var(--soft); }
+.ways > div { display: grid; gap: 10px; margin-top: 12px; }
+.ways .term { min-height: 44px; }
+
+/* The cabinet table, the country, election night */
+.folk > .main { display: grid; justify-content: center; margin-top: 14px; }
+.folk .new { background: linear-gradient(90deg, #ffe9b826, #0000); }
+.advice small { display: block; color: var(--soft); }
+.heat { display: grid; gap: 11px; }
+.heat li { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: baseline; }
+.heat li > i { grid-column: 1 / -1; height: 5px; border-radius: 3px; background: #4b363e; overflow: hidden; }
+.heat li > i > i { display: block; height: 100%; background: linear-gradient(90deg, #a98a63, var(--lamp)); }
+.heat small { color: var(--soft); text-align: right; }
+.regions { display: grid; gap: 13px; }
+.regions b { margin-right: 9px; }
+.seatbar { display: grid; gap: 4px; margin-top: 4px; }
+.seatbar > div { display: flex; gap: 2px; height: 11px; }
+.seatbar i { display: block; border-radius: 2px; flex-basis: 0; min-width: 3px; }
+.seatbar small, .regions > li > small { color: var(--soft); }
+.results { display: grid; gap: 12px; }
+.results li { display: grid; grid-template-columns: 78px 1fr; gap: 12px; align-items: center; }
+.results li > b { font: 600 44px/1 var(--serif); font-variant-numeric: tabular-nums; text-align: right; }
+.results li:nth-child(n + 3) > b { font-size: 28px; }
+.results div { display: grid; gap: 5px; }
+.results div > i { height: 12px; border-radius: 2px; background: #0004; }
+.results div > i > i { display: block; height: 100%; border-radius: 2px; transition: width .5s ease-out; }
+.night .roll { min-height: 0; font-size: 16.5px; }
+.roll.why span { display: block; font-size: 15.5px; color: #ead9d6; line-height: 1.35; }
+.roll.why { gap: 10px; min-height: 0; }
+.starts { display: grid; gap: 4px; }
+.starts button { padding: 12px 0; min-height: 60px; border-top: 1px solid var(--line); display: grid; gap: 2px; width: 100%; }
+.starts b { font-size: 17.5px; }
+.starts b::after { content: '›'; margin-left: 8px; color: var(--lamp); }
+.starts span { color: #ead9d6; font-size: 15.5px; }
+
+@media (max-width: 370px) { .track li { font-size: 11.5px; } .track { gap: 3px; } .results li { grid-template-columns: 74px 1fr; } .results li > b { font-size: 40px; } }

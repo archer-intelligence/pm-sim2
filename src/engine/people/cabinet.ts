@@ -76,7 +76,7 @@ export function shuffle(x: Ctx, to: Shuffle['to']): boolean {
   if (ids.some((id) => { const m = member(s, c, id); return !m || partyOf(s, m) !== 'LPC' || id === 'pm' || id === 'speaker'; })) return false;
   const cost = shuffleCost(s, to);
   if (cost.in.length + cost.out.length + cost.moved.length === 0 || cost.capital > s.capital) return false;
-  if (cost.capital > 0 && s.week - t.lastShuffle < PEOPLE.shuffleGap) return false;
+  if (cost.capital > 0 && t.lastShuffle > 0 && s.week - t.lastShuffle < PEOPLE.shuffleGap) return false;
   const was = { ...t.cabinet };
   const effects: Effect[] = [];
   if (cost.capital > 0) {

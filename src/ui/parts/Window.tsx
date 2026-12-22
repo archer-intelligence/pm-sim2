@@ -1,4 +1,7 @@
-// The view from the office. It's the same window all winter; the light, the snow and the river change.
+// The view from the office. It's the same window all along; the light, the snow and the river change.
+import { monthOf } from '../../engine/core/calendar';
+import { monday } from '../../engine/storylines/week';
+
 interface Light { top: string; low: string; ink: string; snow: number }
 const NIGHT: Light = { top: '#1b1638', low: '#6b4a78', ink: '#120d20', snow: 46 };
 const LIGHTS: Light[] = [
@@ -14,8 +17,16 @@ const LIGHTS: Light[] = [
   { top: '#54709f', low: '#f3cf9f', ink: '#312e4a', snow: 0 },
 ];
 
+/** After the first winter, the light goes by the month. January first. */
+const MONTHS: Light[] = [
+  { top: '#1b1638', low: '#5c4676', ink: '#120d20', snow: 64 }, { top: '#1f1c42', low: '#6a5484', ink: '#131026', snow: 50 }, { top: '#33305e', low: '#b77880', ink: '#1d1830', snow: 16 },
+  { top: '#3f5386', low: '#e0a98c', ink: '#262440', snow: 0 }, { top: '#4d76a8', low: '#f0cfa0', ink: '#2b3350', snow: 0 }, { top: '#5689bd', low: '#ffe0a6', ink: '#2f3c58', snow: 0 },
+  { top: '#4f83bb', low: '#ffd593', ink: '#2c3854', snow: 0 }, { top: '#5a78a6', low: '#f7b77c', ink: '#2f3048', snow: 0 }, { top: '#4c5c92', low: '#e8935f', ink: '#2a2440', snow: 0 },
+  { top: '#3a3d70', low: '#c9694a', ink: '#221a30', snow: 0 }, { top: '#25254a', low: '#7a5668', ink: '#17132a', snow: 8 }, { top: '#1a1737', low: '#57487c', ink: '#110e20', snow: 54 },
+];
+
 export function Window({ week }: { week: number }) {
-  const l = LIGHTS[week - 1] ?? NIGHT;
+  const l = (week > LIGHTS.length ? MONTHS[monthOf(monday(week)) - 1] : LIGHTS[week - 1]) ?? NIGHT;
   const flakes = Array.from({ length: l.snow }, (_, i) => <circle key={i} cx={(i * 83 + 17) % 390} cy={(i * 47 + 9) % 176} r={1 + (i % 3) * 0.5} />);
   return (
     <svg className="scene" viewBox="0 0 390 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { applyEffects, type Ctx } from '../src/engine/core/effects';
 import { TERM } from '../src/engine/config/term';
 import { relation } from '../src/engine/memory/memory';
+import { setCounsel } from '../src/engine/people/advisors';
 import { inParty, partyOf, roster } from '../src/engine/people/roster';
 import { confidenceCount, expected, sheetFor } from '../src/engine/parliament/division';
 import { feelingNow, target } from '../src/engine/term/opinion';
@@ -183,6 +184,32 @@ describe('time', () => {
     const t = performance.now();
     step(s, { type: 'endWeek' });
     expect(performance.now() - t).toBeLessThan(100);
+  });
+});
+
+describe('gambles', () => {
+  it('can go both ways, every one of them, whether or not anyone advises on it', () => {
+    const base = started('gambles');
+    for (const e of content.events) for (const ch of e.choices.filter((q) => q.gamble)) {
+      const went = new Set<boolean | undefined>();
+      for (let i = 0; i < 60 && went.size < 2; i += 1) {
+        const s = structuredClone({ ...base, seed: `g${i}` });
+        setCounsel(s, content, e);
+        went.add(s.term?.counsel[e.id]?.rolls[ch.id]);
+      }
+      expect([...went].sort(), `${e.id}/${ch.id}`).toEqual([false, true]);
+    }
+  });
+});
+
+describe('the cabinet', () => {
+  it('can be shuffled in the first week, and not again for a while', () => {
+    const s = started('shuffle');
+    const who = inParty(s, content, 'LPC').find((m) => m.id !== 'pm' && m.id !== 'speaker' && !Object.values(s.term?.cabinet ?? {}).includes(m.id));
+    const once = go(s, { type: 'shuffle', to: { housing: who?.id ?? '' } });
+    expect(once.term?.cabinet.housing).toBe(who?.id);
+    const back: Command = { type: 'shuffle', to: { housing: s.term?.cabinet.housing ?? '' } };
+    expect(step(once, back).state).toBe(once);
   });
 });
 

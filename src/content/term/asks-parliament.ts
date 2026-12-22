@@ -84,8 +84,8 @@ export const parliamentAsks: Ask[] = [
     label: (s) => `Dinner with ${nameOf(s, theRival(s))}`, pitch: 'Everybody in the building knows who’d like your job. Dinner doesn’t change that. It does make it slightly harder to say out loud.',
     body: (s) => `${nameOf(s, theRival(s))} orders the fish and leaves half of it. You talk about the leadership race the way veterans talk about weather. By dessert ${they(s, theRival(s)).they}’s told you one true thing. It isn’t the one you came for.`,
     choices: [
-      { id: 'ask', label: 'Ask what they’d do differently', hint: 'You’ll have to listen to it. You might even have to use it.', after: 'It’s a good answer. It’s been rehearsed, but it’s good. You use a piece of it on Thursday, and you say whose it was.', effects: (s) => [mem(theRival(s), 'publicPraise', 5, 'You used my idea and said my name.'), inc('plot', -0.8), feel(0.2, 10, 'Used somebody else’s good idea and said so.')] },
-      { id: 'warn', label: 'Say you know about the lunches', hint: 'They’ll be more careful. That isn’t the same as stopping.', after: (s) => `“I have to eat,” says ${nameOf(s, theRival(s))}. ${they(s, theRival(s)).They} finishes the fish.`, effects: (s) => [mem(theRival(s), 'overruled', -2, 'You let me know you knew. Over fish.', { hidden: true }), inc('plot', -1.2)] },
+      { id: 'ask', label: 'Ask what they’d do differently', hint: 'You’ll have to listen to it. You might even have to use it.', after: 'It’s a good answer. It’s been rehearsed, but it’s good. You use a piece of it on Thursday, and you say whose it was.', effects: (s) => [mem(theRival(s), 'publicPraise', 5, 'You used my idea and said my name.'), inc('plot', -0.5), feel(0.2, 10, 'Used somebody else’s good idea and said so.')] },
+      { id: 'warn', label: 'Say you know about the lunches', hint: 'They’ll be more careful. That isn’t the same as stopping.', after: (s) => `“I have to eat,” says ${nameOf(s, theRival(s))}. ${they(s, theRival(s)).They} finishes the fish.`, effects: (s) => [mem(theRival(s), 'overruled', -2, 'You let me know you knew. Over fish.', { hidden: true }), inc('plot', -1.8)] },
     ],
   },
   {

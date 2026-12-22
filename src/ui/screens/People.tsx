@@ -1,7 +1,9 @@
 import { knownMemories, relation, relationWord, weightNow } from '../../engine/memory/memory';
 import type { Id, Person } from '../../engine/types';
 import { content } from '../../game';
-import { ago, cx, dueIn, firstName, T, quoted } from '../parts/bits';
+import { personOf } from '../../engine/people/roster';
+import { ago, cx, dueIn, firstName, roleOf, T, quoted } from '../parts/bits';
+import { PersonExtras } from '../term/PersonExtras';
 import { MenuButton } from '../parts/MenuButton';
 import { useGame, useUi } from '../store';
 
@@ -38,16 +40,17 @@ const gone = (f: Record<string, unknown>, id: Id): string | null =>
 export function PersonSheet({ id }: { id: Id }) {
   const s = useGame();
   const open = useUi((u) => u.open);
-  const p = content.people[id];
+  const p = personOf(s, content, id);
   if (!p) return null;
   const list = knownMemories(s, id);
-  const vows = s.commitments.filter((c) => c.to === id);
+  const vows = s.commitments.filter((c) => c.to === id).slice(-8);
   return (
     <main className="room page oncall">
       <button type="button" className="back" onClick={() => open(null)}>Back</button>
-      <h1>{p.name}<span>{p.role}{id === 'odile' && <>. <T t="whip">What’s a whip?</T></>}{id === 'hollis' && <>. <T t="privy">What’s that?</T></>}</span></h1>
+      <h1>{p.name}<span>{roleOf(id)}{id === 'odile' && <>. <T t="whip">What’s a whip?</T></>}{id === 'hollis' && <>. <T t="privy">What’s that?</T></>}</span></h1>
       <p>{p.about}</p>
-      <p><b>Wants:</b> {p.want}</p>
+      {p.want && <p><b>Wants:</b> {p.want}</p>}
+      {s.term && <PersonExtras s={s} id={id} />}
       <h2>{gone(s.flags, id) ?? relationWord(relation(s, id, content))}</h2>
       {list.length > 0 ? (
         <ul className="memories">{list.map((m) => { const w = weightNow(m, s.week); return <li key={m.id} className={cx(w > 0 ? 'warm' : 'cold', Math.abs(w) < 1 && 'faint')}><q>{quoted(m.note)}</q><small>{cap(ago(s, m.week))}{Math.abs(w) >= 4 ? '. Hasn’t faded.' : Math.abs(w) < 1 ? '. Fading.' : '.'}</small></li>; })}</ul>

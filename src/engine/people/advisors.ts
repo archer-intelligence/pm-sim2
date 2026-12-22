@@ -12,15 +12,15 @@ export const gambles = (e: GameEvent): GameEvent['choices'] => e.choices.filter(
 /** Decide in advance how each gamble would turn out, and what each advisor sees when they look at it. */
 export function setCounsel(s: GameState, c: Content, e: GameEvent): void {
   const t = s.term;
-  if (!t || !e.counsel) return;
-  const { topic, lines } = e.counsel;
+  // A gamble is a gamble whether or not anybody at the table has a view on it.
+  if (!t || (!e.counsel && gambles(e).length === 0)) return;
   const r = createRng(`${s.seed}/counsel/${e.id}/${s.week}`);
   const rolls = Object.fromEntries(gambles(e).map((ch) => [ch.id, r.chance(ch.gamble?.odds(s) ?? 0.5)]));
   t.counsel[e.id] = {
     rolls,
-    says: lines.map((l) => {
+    says: (e.counsel?.lines ?? []).map((l) => {
       const a = c.term.advisors[l.role];
-      const right = r.chance(a.skill[topic]);
+      const right = r.chance(a.skill[e.counsel?.topic ?? 'policy']);
       const lean = r.chance(Math.abs(a.bias)) ? a.bias > 0 : null;
       return { role: l.role, on: l.on, yes: right ? rolls[l.on] === true : (lean ?? rolls[l.on] !== true) };
     }),

@@ -1,4 +1,4 @@
-// npm run balance -- term 24: plays whole mandates with each bot, one process per bot, and prints how they end.
+// npm run balance:mandate -- 24 (add `hung` for a minority): plays whole mandates with each bot, one process per bot, and prints how they end.
 import { execFile } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import type { GameState } from '../src/engine/types';

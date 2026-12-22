@@ -1,7 +1,7 @@
 // How the whole House votes. Every "no" from your own side has a reason you could have looked up.
 import { CAPITAL } from '../config/tuning';
 import { COST, OPPS, CONFIDENCE, STANCE, VOTE } from '../config/term';
-import { createRng, withStream } from '../core/rng';
+import { createRng, fixed, withStream } from '../core/rng';
 import { relation } from '../memory/memory';
 import { factionMood, moods } from '../people/factions';
 import { inParty, partyOf, roster } from '../people/roster';
@@ -26,7 +26,7 @@ export function clash(s: GameState, m: Measure, x: Member, soft: boolean): { by:
   const here = (m.regions?.[x.region] ?? 0) * VOTE.region + (m.kinds?.[x.kind] ?? 0) * VOTE.kind;
   const near = x.margin < VOTE.closeMargin ? 1 + VOTE.close : 1;
   const riding = here < 0 ? -here * near : -here * VOTE.like;
-  const conscience = m.conscience ? createRng(`${s.seed}/${m.id}/${x.id}`).next() * VOTE.conscience : 0;
+  const conscience = m.conscience ? fixed(`${s.seed}/${m.id}/${x.id}`, 'even') * VOTE.conscience : 0;
   const by = (wing + riding + conscience) * scale;
   return { by, why: conscience > wing && conscience > riding ? 'conscience' : wing >= riding ? 'wing' : 'riding' };
 }
@@ -37,10 +37,10 @@ export function supportFor(s: GameState, c: Content, x: Member, b: Shape, tables
   if (x.id === 'pm') return 20;
   const hurt = b.measures.reduce((n, id) => n + clash(s, measureOf(c, id), x, b.soft.includes(id)).by, 0);
   const feels = Math.max(-VOTE.relationCap, Math.min(VOTE.relationCap, relation(s, x.id, c)));
-  const quirk = createRng(`${s.seed}/${b.measures.join()}/${x.id}`).normal(0, VOTE.quirk);
+  const quirk = fixed(`${s.seed}/${b.measures.join()}/${x.id}`, 'normal') * VOTE.quirk;
   const sits = Object.values(s.term?.cabinet ?? {}).includes(x.id) ? VOTE.minister : 0;
   return VOTE.base + VOTE.loyalty * (x.loyalty - 0.5) * 2 + VOTE.relation * feels + VOTE.faction * (x.faction ? tables[x.faction] : 0) + VOTE.mood * mood(s)
-    + (b.push?.[x.id] ?? 0) + (b.free ? -VOTE.unfree : sits) + (first(s, b) ? VOTE.priority : 0) - (s.capital < CAPITAL.low ? VOTE.lowCapital : 0) - hurt + quirk;
+    + (b.push?.[x.id] ?? 0) + (b.free ? -VOTE.unfree : sits) + (b.confidence ? VOTE.confidence : 0) + (first(s, b) ? VOTE.priority : 0) - (s.capital < CAPITAL.low ? VOTE.lowCapital : 0) - hurt + quirk;
 }
 const first = (s: GameState, b: Shape): boolean => b.file !== undefined && s.term?.agenda.includes(`law.${b.file}`) === true;
 
@@ -60,6 +60,8 @@ export function stanceOf(s: GameState, c: Content, p: Opp, b: Shape): 'yes' | 'n
   if (b.deals?.includes(p)) return 'yes';
   if (b.confidence && s.term?.pacts.some((x) => x.party === p && x.until >= s.week)) return 'yes';
   const v = stanceScore(s, c, p, b);
+  // On a confidence vote, a party that doesn't want an election finds a reason to stay in its seats.
+  if (b.confidence && p !== 'CPC' && v < STANCE.abstain && v > STANCE.tooFar && wantsElection(s, c, p).stance !== 'no') return 'abstain';
   // The Conservatives don't sit on their hands. They're for it or they're against you.
   return v >= STANCE.yes ? 'yes' : v >= STANCE.abstain && p !== 'CPC' ? 'abstain' : 'no';
 }

@@ -59,7 +59,7 @@ export function Today() {
 
 const CALLS: Record<GameEvent['medium'], string> = { phone: 'calling now', text: 'just now', memo: 'Memo', newspaper: '', inPerson: 'at your door', letter: 'A letter' };
 
-function Item({ s, e }: { s: GameState; e: GameEvent }) {
+export function Item({ s, e }: { s: GameState; e: GameEvent }) {
   const open = useUi((u) => u.open);
   const who = typeof e.speaker === 'function' ? e.speaker(s) : e.speaker;
   const go = (): void => open({ kind: 'event', id: e.id });
@@ -96,7 +96,7 @@ function AskRow({ s, a, open, toggle }: { s: GameState; a: Ask; open: boolean; t
   );
 }
 
-function QpRow({ s, open, toggle }: { s: GameState; open: boolean; toggle: () => void }) {
+export function QpRow({ s, open, toggle }: { s: GameState; open: boolean; toggle: () => void }) {
   const act = useUi((u) => u.act);
   const topics = (s.qp?.questions ?? []).map((id) => content.questions.find((q) => q.id === id)?.topic ?? '');
   const skips = Number(s.flags.qpSkips ?? 0);
@@ -114,4 +114,4 @@ function QpRow({ s, open, toggle }: { s: GameState; open: boolean; toggle: () =>
   );
 }
 
-const ordinal = (n: number): string => ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'][n] ?? `${n}th`;
+export const ordinal = (n: number): string => ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'][n] ?? `${n}th`;

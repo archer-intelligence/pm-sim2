@@ -13,7 +13,7 @@ export function Country() {
   const past = s.headlines.filter((h) => h.week < s.week - 1 && h.weight >= 60).reverse().slice(0, 8);
   return (
     <main className="page chamber">
-      <header><h1>The country<span>{mood(s)}</span></h1><MenuButton /></header>
+      <header><h1>The country<span>{moodLine(s)}</span></h1><MenuButton /></header>
       <article className="front">
         <small>{content.outlets[lead.outlet]}</small>
         <h2>{lead.text}</h2>
@@ -39,9 +39,9 @@ export function Country() {
   );
 }
 
-const gap = (d: number): string => (d === 0 ? 'Dead even' : d > 0 ? `You’re ahead by ${d}` : `You’re behind by ${-d}`);
+export const gap = (d: number): string => (d === 0 ? 'Dead even' : d > 0 ? `You’re ahead by ${d}` : `You’re behind by ${-d}`);
 
-function mood(s: GameState): string {
+export function moodLine(s: GameState): string {
   const p = s.polls.slice(-3);
   const now = p.reduce((n, x) => n + x.gov, 0) / Math.max(1, p.length);
   return now >= 38 ? 'They’re warming to you.' : now >= 35 ? 'They haven’t made up their minds.' : now >= 32 ? 'They’re losing patience.' : 'They’ve mostly stopped listening.';

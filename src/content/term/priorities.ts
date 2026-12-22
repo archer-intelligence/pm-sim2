@@ -1,6 +1,6 @@
 // What you could make a season about. Three at a time. The ones you don't pick get worse by themselves.
 import { live, PASSED } from '../../engine/parliament/bills';
-import { heatWord, inRegion } from '../../engine/term/opinion';
+import { inRegion } from '../../engine/term/opinion';
 import type { FileId, GameState, Priority, RegionId } from '../../engine/types';
 import { coldest, REGION } from './asks-country';
 import { num } from '../base/build';
@@ -21,7 +21,7 @@ const LAWS: [FileId, string, string][] = [
 
 export const priorities: Priority[] = [
   ...LAWS.map(([file, name, line]): Priority => ({
-    id: `law.${file}`, file, name, why: (s) => `${line} ${heatWord(s.term?.files[file] ?? 0)}.`, how: 'Get a bill on it through the House before the season ends.',
+    id: `law.${file}`, file, name, why: line, how: 'Get a bill on it through the House before the season ends.',
     when: (s) => season(s) !== 'summer' || (s.term?.bills ?? []).some((b) => b.file === file && live(b) && b.stage === 'ready3'), done: lawThisSeason(file),
   })),
   ...(Object.keys(REGION) as RegionId[]).map((r): Priority => ({
