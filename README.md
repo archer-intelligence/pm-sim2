@@ -5,7 +5,7 @@ A single-player political simulation you play in a phone browser. You are the Pr
 
 This file is the design and build spec for **version 2, a ground-up remake**. It replaces the v1 `SPEC.md` and `PLAN.md`.
 
-**Status:** not started. Next: Phase 0.
+**Status:** Phase 0 built, with two items waiting on the owner. See `PROGRESS.md`.
 
 ---
 
@@ -593,9 +593,9 @@ Each phase is sized for one or two sessions and ends with something playable. **
 ### Phase 0: Set up
 - [ ] Tag the current code `v1-final` and push the tag
 - [ ] Create branch `v2`. Move `SPEC.md` and `PLAN.md` to `docs/v1/`
-- [ ] Write the new `CLAUDE.md` from section 15, and `PROGRESS.md`
+- [x] Write the new `CLAUDE.md` from section 15, and `PROGRESS.md`
 - [ ] Move v1 source to `legacy/`, outside the build. Fresh project skeleton, continuous integration, deploy
-- [ ] Publish to a **new** artifact so v1 stays playable
+- [x] Publish to a **new** artifact so v1 stays playable
 
 **Done when:** a blank v2 page opens on the owner's phone and v1 still works at its old link.
 

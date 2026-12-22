@@ -1,0 +1,28 @@
+{
+  "name": "pm-sim2",
+  "private": true,
+  "version": "2.0.0-phase.0",
+  "type": "module",
+  "description": "Ottawa: Prime Minister (v2)",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc --noEmit && vite build",
+    "size": "node tools/check-size.mjs",
+    "phone": "node tools/phone-check.mjs"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}
