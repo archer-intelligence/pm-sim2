@@ -239,7 +239,7 @@ export function nextTermWeek(x: Ctx): void {
     lines.push(...closeTermWeek(x, true));
     if (phase(s) === 'fallen' || phase(s) === 'over') return;
   }
-  if (s.week > from) t.montage = { from, to: s.week - 1, lines: lines.slice(0, 7) };
+  if (s.week > from) t.montage = { from, to: s.week - 1, lines: lines.length > 0 ? lines.slice(0, 7) : [sits(s, from) ? 'The House sat, argued and went home. Nobody needed you.' : 'The House was away, and so was everyone who’d normally call you.'] };
 }
 const phase = (s: GameState): GameState['phase'] => s.phase;
 

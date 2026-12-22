@@ -1,7 +1,7 @@
 // Bots that play the whole mandate, from the spring to election night. They see what a player can see:
 // the whip's guesses, the polls, what people are saying, and what each choice hints at (some more clearly than others).
 import { content, newGame, step, type Start } from '../../src/game';
-import { FILES } from '../../src/engine/config/term';
+import { COST, FILES, HOURS } from '../../src/engine/config/term';
 import { createRng, type Rng } from '../../src/engine/core/rng';
 import { allowed } from '../../src/engine/core/step';
 import { canSend } from '../../src/engine/core/step-term';
@@ -9,13 +9,14 @@ import { PITCHES, pitchWorth } from '../../src/engine/elections/election';
 import { advice } from '../../src/engine/people/advisors';
 import { hopefuls, PORTFOLIOS } from '../../src/engine/people/cabinet';
 import { inParty } from '../../src/engine/people/roster';
-import { canDraft, live, ready, used, worked } from '../../src/engine/parliament/bills';
+import { canDraft, live, ready, sticking, used, wish, worked } from '../../src/engine/parliament/bills';
 import { expected, measureOf, sheetFor } from '../../src/engine/parliament/division';
 import { momentScene } from '../../src/engine/parliament/moments';
 import { canPact, willTalk } from '../../src/engine/parliament/parties';
 import { feelingNow } from '../../src/engine/term/opinion';
 import { nextSupply, options, sits } from '../../src/engine/term/season';
 import { confidenceCount } from '../../src/engine/parliament/division';
+import { play } from './bots';
 import { hasQp, nextSlots, openAsks } from '../../src/engine/storylines/week';
 import type { Bill, Command, GameState, Id, RegionId } from '../../src/engine/types';
 
@@ -36,12 +37,13 @@ export function termMoves(s: GameState): Command[] {
   for (const b of t.bills.filter(live)) {
     if (b.moment) out.push(...(momentScene(s, content, b)?.options ?? []).filter((c) => !c.blocked).map((c): Command => ({ type: 'moment', bill: b.id, choice: c.id })));
     else if (b.stage === 'ready2' || b.stage === 'ready3') out.push({ type: 'callVote', bill: b.id, free: false }, ...(b.confidence ? [] : [{ type: 'callVote', bill: b.id, free: true } as Command]));
-    for (const p of ['CPC', 'BQ', 'NDP', 'GPC'] as const) if (willTalk(s, content, b, p) && s.capital >= 3) out.push({ type: 'offer', bill: b.id, party: p, how: 'wish' }, { type: 'offer', bill: b.id, party: p, how: 'soften' });
+    for (const p of ['CPC', 'BQ', 'NDP', 'GPC'] as const) if (willTalk(s, content, b, p) && s.capital >= 3) out.push(...(wish(s, content, p) ? [{ type: 'offer', bill: b.id, party: p, how: 'wish' } as Command] : []), ...(sticking(content, b, p) ? [{ type: 'offer', bill: b.id, party: p, how: 'soften' } as Command] : []));
+    if ((b.stage === 'second' || b.stage === 'third') && !b.rushed && s.capital >= COST.allocate && b.left > HOURS.allocated) out.push({ type: 'allocate', bill: b.id });
   }
   for (const p of ['BQ', 'NDP'] as const) if (canPact(s, content, p)) out.push({ type: 'pact', party: p });
   if (canDraft(s)) for (const m of content.term.measures) if (!used(s, m.id)) out.push({ type: 'draft', measures: [m.id], confidence: false });
   out.push({ type: 'endWeek' });
-  return out.filter((c) => c.type !== 'offer' || step(s, c).state !== s);
+  return out;
 }
 
 export type TermBot = 'idle' | 'random' | 'advisor' | 'careful' | 'skilled';
@@ -140,7 +142,7 @@ export function choose(bot: TermBot, s: GameState, r: Rng): Command {
   if (bot === 'random') {
     if (list.length > 0) return r.pick(list);
     const all = termMoves(s);
-    const busy = all.filter((c) => c.type !== 'endWeek' && (c.type !== 'draft' || r.chance(0.02)) && (c.type !== 'offer' || r.chance(0.1)) && (c.type !== 'pact' || r.chance(0.1)));
+    const busy = all.filter((c) => c.type !== 'endWeek' && (c.type !== 'draft' || r.chance(0.02)) && (c.type !== 'offer' || r.chance(0.1)) && (c.type !== 'pact' || r.chance(0.1)) && (c.type !== 'allocate' || r.chance(0.1)));
     return busy.some((c) => c.type === 'spend' || c.type === 'choose' || c.type === 'qp') ? r.pick(busy) : (busy.length > 0 && r.chance(0.4) ? r.pick(busy) : s.phase === 'week' ? { type: 'endWeek' } : r.pick(all));
   }
   const best = bot === 'skilled';
@@ -195,5 +197,11 @@ export function playTerm(bot: TermBot, seed: string, start: Exclude<Start, 'wint
   }
   if (s.phase !== 'over') throw new Error(`${bot} ${seed}: never finished`);
   return s;
+}
+/** The same story from the first week: a winter that somebody survived, and what comes after it. */
+export function fromWinter(seed: string, how: 'random' | 'careful' | 'chief' = 'careful'): GameState | null {
+  const end = play(how, seed);
+  const on = step(end, { type: 'govern' }).state;
+  return on === end ? null : on;
 }
 export const kept = (s: GameState): boolean => s.ending === 'majority' || s.ending === 'minority';

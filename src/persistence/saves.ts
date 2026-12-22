@@ -94,7 +94,7 @@ export const SaveSchema = z.looseObject({
   counter: z.number().int().nonnegative(),
   week: z.number().int().min(1),
   slots: z.array(z.string()),
-  phase: z.enum(['week', 'scene', 'qp', 'wrap', 'vote', 'fallen', 'over']),
+  phase: z.enum(['week', 'scene', 'qp', 'wrap', 'vote', 'fallen', 'over', 'agenda', 'division', 'campaign', 'results']),
   capital: z.number(),
   support: z.number(),
   flags: z.record(z.string(), value),
@@ -115,7 +115,29 @@ export const SaveSchema = z.looseObject({
   wrap: z.nullable(z.looseObject({ refused: z.array(z.looseObject({})), lines: z.array(z.string()) })),
   vote: z.nullable(z.looseObject({ yeas: z.number(), nays: z.number() })),
   ending: z.nullable(z.string()),
+  term: z.nullable(z.looseObject({
+    hung: z.boolean(),
+    began: z.number(),
+    season: z.looseObject({ id: z.string(), year: z.number(), start: z.number(), end: z.number() }),
+    agenda: z.array(z.string()),
+    files: z.record(z.string(), z.number()),
+    bills: z.array(z.looseObject({ id: z.string(), measures: z.array(z.string()).min(1), stage: z.string(), left: z.number(), push: z.record(z.string(), z.number()) })),
+    seats: z.record(z.string(), z.string()),
+    cabinet: z.record(z.string(), z.nullable(z.string())),
+    pacts: z.array(z.looseObject({ party: z.string(), until: z.number() })),
+    counsel: z.record(z.string(), z.looseObject({})),
+    verdicts: z.array(z.looseObject({ who: z.string(), right: z.boolean() })),
+    stories: z.record(z.string(), z.looseObject({ start: z.number() })),
+    feelings: z.array(z.looseObject({ week: z.number(), by: z.number(), half: z.number().positive(), why: z.string() })),
+    results: z.nullable(z.looseObject({ seats: z.record(z.string(), z.number()) })),
+  })),
 });
+
+/** Brings a save from an older version up to today's shape. Version 1 was the first winter only. */
+function upgrade(data: unknown): unknown {
+  if ((data as { schemaVersion?: unknown } | null)?.schemaVersion !== 1) return data;
+  return { ...(data as object), schemaVersion: SCHEMA_VERSION, term: null };
+}
 
 export type ParseResult = { ok: true; state: GameState } | { ok: false; error: string };
 
@@ -130,6 +152,7 @@ export function parseSave(raw: unknown): ParseResult {
   }
   const version = (data as { schemaVersion?: unknown } | null)?.schemaVersion;
   if (typeof version === 'number' && version > SCHEMA_VERSION) return { ok: false, error: 'This save comes from a newer version of the game.' };
+  data = upgrade(data);
   const r = SaveSchema.safeParse(data);
   if (!r.success) return { ok: false, error: `Part of that save is missing (${r.error.issues[0]?.path.join('.') || 'the start'}).` };
   // Keep the original object, not Zod's rebuilt copy: a different key order could change how the game replays.

@@ -43,7 +43,7 @@ export const termQuestions: Question[] = [
   },
   {
     id: 't-late', term: true, topic: 'something you said last time', weight: 95, when: (s) => said(s, 'late', 'coming') && brokenVows(s) > 0,
-    q: (s) => `“Mr. Speaker, I asked about this before. The Prime Minister said, and it’s in Hansard, ‘${lineOn(s, 'late', 'coming')}’ I’ve checked under the tree.”`,
+    q: (s) => `“Mr. Speaker, I asked about this before. The Prime Minister said, and it’s in Hansard, ‘${lineOn(s, 'late', 'coming') || 'It’s coming.'}’ I’ve checked under the tree.”`,
     answers: [
       { stance: 'answer', line: '“Then here’s the date, and here’s who to call if I miss it.”', after: 'You give her a number. It’s your office. It rings all afternoon. Teo has to buy a second phone.', score: 1 },
       { stance: 'pivot', line: '“I’m glad the member believes in something, Mr. Speaker.”', after: 'It gets a laugh, a real one. It’s in the wrong half of the country’s newscasts, but it’s in there.', score: 0 },

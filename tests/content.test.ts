@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { nameHash } from '../src/engine/core/hash';
-import { effectsOf, textOf } from '../src/engine/core/effects';
 import { allowed } from '../src/engine/core/step';
-import type { Effect, GameState } from '../src/engine/types';
-import { content, step } from '../src/game';
+import type { GameState } from '../src/engine/types';
+import { step } from '../src/game';
+import { everyEffect, everyText, winter as content } from './content-tools';
 import { moves, play } from '../tools/bots/bots';
 import { BLOCKED_PERSON_HASHES, BLOCKED_RIDING_HASHES } from '../src/content/term/blocklist';
 
@@ -17,20 +17,6 @@ for (let i = 0; i < 40; i += 1) {
 const some = samples.filter((_, i) => i % 7 === 0);
 
 const people = Object.values(content.people);
-const everyEffect = (s: GameState): Effect[] => [
-  ...content.events.flatMap((e) => [...e.choices.flatMap((c) => effectsOf(c.effects, s)), ...effectsOf(e.ifIgnored.effects, s)]),
-  ...content.asks.flatMap((a) => [...(a.choices ?? []).flatMap((c) => effectsOf(c.effects, s)), ...effectsOf(a.effects ?? [], s), ...(a.unmet?.(1, s) ?? []), ...(a.unmet?.(3, s) ?? [])]),
-  ...content.questions.flatMap((q) => q.answers.flatMap((a) => effectsOf(a.effects ?? [], s))),
-  ...content.mps.flatMap((m) => m.deals.flatMap((d) => effectsOf(d.effects, s))),
-];
-const everyText = (s: GameState): string[] => [
-  ...content.events.flatMap((e) => [textOf(e.title, s), textOf(e.body, s), textOf(e.setting, s), textOf(e.ifIgnored.after, s), ...(e.advice ?? []).map((a) => a.line), ...e.choices.flatMap((c) => [c.label, c.hint, textOf(c.after, s)])]),
-  ...content.asks.flatMap((a) => [textOf(a.label, s), textOf(a.pitch, s), textOf(a.body, s), ...(a.choices ?? []).flatMap((c) => [c.label, c.hint, textOf(c.after, s)])]),
-  ...content.questions.flatMap((q) => [textOf(q.q, s), ...q.answers.flatMap((a) => [a.line, textOf(a.after, s)])]),
-  ...content.mps.flatMap((m) => [textOf(m.reason, s), ...m.deals.flatMap((d) => [d.label, d.hint, textOf(d.after, s)])]),
-  ...content.filler.flatMap((f) => [f.text, f.deck]),
-  ...Object.values(content.epilogue).map((f) => f(s)), ...content.legacy(s),
-];
 
 describe('people', () => {
   it('has twelve main characters, each with an ending', () => {
@@ -49,7 +35,7 @@ describe('people', () => {
     expect(marked.map((p) => p.id)).toEqual(expect.arrayContaining(['mosher', 'stroud', 'oakes']));
     const wrong = /\b(affair|bribe\w*|arrest\w*|charged with|criminal|corrupt\w*|drunk|harass\w*|fraud|embezzl\w*|kickback\w*|assault\w*|scandal\w*)\b/i;
     const surnames = new RegExp(marked.map((p) => p.name.split(' ').at(-1)).join('|'));
-    const bad = new Set(some.flatMap(everyText).flatMap((t) => t.split(/(?<=[.!?])\s/)).filter((line) => surnames.test(line) && wrong.test(line)));
+    const bad = new Set(some.flatMap((s) => everyText(content, s)).flatMap((t) => t.split(/(?<=[.!?])\s/)).filter((line) => surnames.test(line) && wrong.test(line)));
     expect([...bad]).toEqual([]);
   });
 });
@@ -60,7 +46,7 @@ describe('writing', () => {
   });
 
   it('fills in every line, in every situation', () => {
-    const bad = new Set(some.flatMap(everyText).filter((t) => t.trim() === '' || /undefined|NaN|\[object|[Cc]oming soon|TODO|‘’/.test(t)));
+    const bad = new Set(some.flatMap((s) => everyText(content, s)).filter((t) => t.trim() === '' || /undefined|NaN|\[object|[Cc]oming soon|TODO|‘’/.test(t)));
     expect([...bad]).toEqual([]);
   });
 
@@ -84,7 +70,7 @@ describe('writing', () => {
 describe('every piece of content', () => {
   it('names real people, tests, events and papers', () => {
     const events = new Set(content.events.map((e) => e.id));
-    const bad = new Set(some.flatMap(everyEffect).flatMap((e) => {
+    const bad = new Set(some.flatMap((s) => everyEffect(content, s)).flatMap((e) => {
       if ((e.t === 'memory' || e.t === 'reveal') && !content.people[e.who]) return [e.who];
       if (e.t === 'promise' && !(content.tests[e.test] && content.people[e.to])) return [`promise ${e.id}`];
       if (e.t === 'later' && !events.has(e.event)) return [`later ${e.event}`];
