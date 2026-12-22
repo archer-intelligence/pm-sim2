@@ -53,7 +53,6 @@
 ## Waiting on the owner
 
 1. **Play it** and answer: Which decision made you stop and think? What did you skip reading? Did you want one more week?
-2. **Merge to `main`?** Phases 2 to 4 are on `claude/sharp-albattani-lwt3bc` only. Phase 1 is merged.
 
 ## Balance report, Phases 2 to 4
 
@@ -108,6 +107,7 @@ The README's Advisor bot needs the four advisors from Phase 4. `chief` (always t
 | 2026-12-22 | How a gamble turns out is fixed when it lands on your desk | The advisors need something true to be right or wrong about |
 | 2026-12-22 | A confidence vote pulls your own MPs into line, and small parties that fear an election stay in their seats | That's how it works in Ottawa |
 | 2026-12-22 | Losing a money vote always means an election or the door | Procedure. There's no way to undo it |
+| 2026-12-22 | Phases 2 to 4 merged to `main` | Owner approved |
 
 ## Known issues and spec notes
 
