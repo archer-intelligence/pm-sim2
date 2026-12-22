@@ -1,0 +1,80 @@
+/* Look 3: Front page. White stock, black ink, huge condensed headlines, one yellow highlighter. */
+.front {
+  --ink: #111;
+  --mark: #ffe100;
+  background: #fff;
+  color: var(--ink);
+  font: 16px/1.4 'Source Serif 4', Georgia, serif;
+}
+.front h1, .front h2, .front p, .front ul { margin: 0; }
+.front mark { background: var(--mark); color: inherit; padding: 1px 5px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.front small { font-size: 13.5px; }
+.front .page { padding: 10px 16px 20px; display: grid; gap: 14px; align-content: start; }
+
+.front .plate { text-align: center; border-bottom: 4px double; }
+.front .plate h1 { font: 400 clamp(27px, 8vw, 32px)/1.1 'Abril Fatface', Georgia, serif; }
+.front .plate p { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid; margin-top: 6px; font-size: 14.5px; }
+.front .plate button { background: none; min-height: 44px; font: 600 15px 'Source Serif 4', serif; padding: 0; }
+
+.front .lead { background: none; display: grid; gap: 9px; }
+.front .lead strong { font: 400 63px/.9 'League Gothic', Impact, sans-serif; text-wrap: balance; }
+.front .photo { display: block; width: calc(100% + 32px); margin: 0 -16px; height: 150px; max-width: none; }
+.front .lead span { font-size: 17px; line-height: 1.32; }
+
+.front .cols { display: grid; grid-template-columns: 1.12fr 1fr; border-top: 3px solid; }
+.front .cols button { display: grid; gap: 6px; align-content: start; padding: 11px 0 12px; }
+.front .memo { background: none; padding-right: 12px !important; }
+.front .memo strong { font: 400 30px/.95 'League Gothic', Impact, sans-serif; }
+.front .memo span { font-size: 15px; line-height: 1.32; }
+.front .memo mark { justify-self: start; font-weight: 700; font-size: 15px; }
+.front .text { background: var(--ink); color: #fff; padding: 11px 12px 12px !important; }
+.front .text strong { font: 400 27px/1.04 'League Gothic', Impact, sans-serif; }
+.front .brief { background: none; border-block: 1px solid; min-height: 50px; padding: 8px 0; }
+
+.front section h2 { font: 400 27px/1 'League Gothic', Impact, sans-serif; margin-bottom: 8px; }
+.front .days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 2px solid; }
+.front .days button { background: #fff; min-height: 84px; padding: 6px 4px; border-right: 1px solid; display: grid; align-content: start; gap: 3px; font-size: 13.5px; line-height: 1.15; }
+.front .days button:last-child { border: 0; }
+.front .days b { font: 400 25px/1 'League Gothic', Impact, sans-serif; }
+.front .days .open { background: var(--mark); }
+.front .main { min-height: 56px; background: var(--ink); color: #fff; font: 400 27px/1 'League Gothic', Impact, sans-serif; text-align: center; }
+
+.front .folio { display: flex; justify-content: space-between; border-bottom: 4px double; padding: 6px 0; font-size: 15px; }
+.front .splash { font: 400 97px/.84 'League Gothic', Impact, sans-serif; text-wrap: balance; }
+.front .score { display: grid; grid-template-columns: auto auto 1fr; gap: 18px; align-items: end; border-block: 3px solid; padding: 10px 0; }
+.front .score div { display: grid; }
+.front .score div b { font: 400 62px/.95 'League Gothic', Impact, sans-serif; }
+.front .score mark { display: inline-block; line-height: .95; padding: 0 6px; }
+.front .score ul { list-style: none; padding: 0; justify-self: end; line-height: 1.45; }
+.front .score li b { display: inline-block; min-width: 1.1em; }
+.front .fine { font-size: 14.5px; }
+.front article { border: 3px solid; padding: 13px; display: grid; gap: 5px; }
+.front article h2 { font: 400 40px/.95 'League Gothic', Impact, sans-serif; }
+.front article ul { list-style: none; padding: 0; margin-top: 6px; }
+.front article li button { background: none; width: 100%; min-height: 46px; border-top: 1px solid; font: 700 17px 'Source Serif 4', serif; }
+.front .agate button { background: none; width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 0 10px; padding: 9px 0; border-bottom: 1px solid; }
+.front .agate b { font-size: 17px; }
+.front .agate em { font-style: normal; font-weight: 700; font-size: 14.5px; align-self: center; }
+.front .agate em.Leaning { font-weight: 400; }
+.front .agate em.Lost { background: var(--ink); color: #fff; padding: 0 6px; }
+.front .agate small, .front .agate span { grid-column: 1 / -1; }
+.front .agate span { font-size: 15px; }
+
+.front .splash.quote { font-size: 58px; line-height: .92; }
+.front .then { font-size: 21px; line-height: 1.28; }
+.front .by { font-size: 15px; }
+.front .recall { border-block: 1px solid; padding: 10px 0; font-size: 15.5px; }
+.front .recall mark { font-weight: 700; }
+.front .answers { border-top: 3px solid; }
+.front .answers button { background: none; width: 100%; min-height: 60px; padding: 10px 8px 11px; margin: 0; display: grid; gap: 2px; border-bottom: 1px solid; }
+.front .answers b { font: 400 27px/1.02 'League Gothic', Impact, sans-serif; }
+.front .answers span { font-size: 15.5px; }
+.front .answers [aria-pressed='true'] { background: var(--mark); }
+
+.front nav { background: #fff; border-top: 3px solid var(--ink); }
+.front nav button { background: none; color: var(--ink); font: 400 23px/1 'League Gothic', Impact, sans-serif; }
+.front nav [aria-current] { background: var(--ink); color: #fff; }
+
+@media (max-width: 380px) {
+  .front .days button { padding: 6px 3px; font-size: 13px; letter-spacing: -.01em; }
+}

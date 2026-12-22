@@ -1,0 +1,93 @@
+/* Look 2: Late night at the PMO. A dark plum room, one lamp, documents as the bright things. */
+.night {
+  --room: #21151b;
+  --paper: #fffaf0;
+  --lamp: #ffe9b8;
+  --soft: #cdb9bd;
+  background: var(--room);
+  color: #fbf3ee;
+  font: 16px/1.42 'Hanken Grotesk', system-ui, sans-serif;
+}
+.night h1, .night h2, .night h3, .night p, .night blockquote { margin: 0; }
+.night small { font-size: 13.5px; }
+.night .scene { display: block; width: 100%; height: 176px; }
+.night .page { padding: 14px 16px 20px; display: grid; gap: 14px; align-content: start; }
+.night .desk { background: radial-gradient(130% 420px at 84% -30px, #a5794f 0, #64413a 38%, #0000 100%), linear-gradient(#3a252a, var(--room) 640px); }
+.night header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.night h1 { font: 600 25px/1.12 'Literata', Georgia, serif; }
+.night h1 span { display: block; font: 400 15px/1.4 'Hanken Grotesk', sans-serif; color: #f0dfd6; margin-top: 2px; }
+.night .due { background: #1a0f14b0; color: var(--lamp); border-radius: 22px; min-height: 44px; padding: 0 15px; font-weight: 600; font-size: 15px; flex: none; }
+
+.night .phone { background: #0b090c; border: 2px solid #55434a; border-radius: 26px; padding: 14px; display: grid; gap: 9px; box-shadow: 0 0 34px #b9c9ff45, 0 8px 14px #0007; margin-right: 26px; }
+.night .phone .who { display: flex; justify-content: space-between; align-items: baseline; }
+.night .phone small { color: #c9c3d2; }
+.night .bubble { background: #dfe5ff; color: #14131c; border-radius: 4px 18px 18px 18px; padding: 10px 14px; font-size: 17px; line-height: 1.35; }
+
+.night .paper, .night .memo { background: var(--paper); color: #1b1416; padding: 14px 16px; display: grid; gap: 5px; box-shadow: 0 8px 18px #0008; }
+.night .paper { rotate: -0.8deg; margin-left: 14px; }
+.night .paper small { font: 700 15px 'Literata', serif; border-bottom: 1px solid #1b141655; padding-bottom: 4px; }
+.night .paper strong { font: 700 25px/1.08 'Literata', serif; }
+.night .paper span { font-size: 15px; }
+.night .memo { rotate: 0.5deg; margin-right: 14px; border-radius: 2px; background: #f3f4f8; }
+.night .memo strong { font-size: 19px; line-height: 1.2; }
+.night .memo span { font-size: 15px; }
+.night .line2 { background: #0000; color: inherit; display: flex; gap: 12px; align-items: center; min-height: 48px; }
+.night .line2 i { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--lamp); box-shadow: 0 0 12px 3px #ffe9b880; }
+
+.night section h2 { font: 500 16px 'Hanken Grotesk', sans-serif; margin-bottom: 8px; }
+.night .days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.night .days button { min-height: 84px; padding: 7px 6px; display: grid; align-content: start; gap: 4px; border-radius: 4px; font-size: 13.5px; line-height: 1.2; }
+.night .days b { font-size: 15px; }
+.night .days .full { background: var(--paper); color: #1b1416; }
+.night .days .open { background: #0000; color: #fbf3ee; border: 1.5px dashed #b99da3; }
+.night .days .full span { letter-spacing: -.01em; }
+.night .main { min-height: 54px; border-radius: 8px; background: var(--lamp); color: #21151b; font-weight: 700; font-size: 18px; text-align: center; box-shadow: 0 0 26px #ffe9b838; }
+
+.night .chamber { background: linear-gradient(#352129, var(--room) 420px); }
+.night .big { display: flex; align-items: center; gap: 14px; }
+.night .big b { font: 600 92px/.86 'Literata', serif; color: var(--lamp); text-shadow: 0 0 34px #ffe9b870; letter-spacing: -.03em; }
+.night .big span { font: 500 24px/1.2 'Literata', serif; }
+.night .lamps { width: 100%; }
+.night rect.solid { fill: var(--lamp); }
+.night rect.leaning { fill: #a98a63; stroke: var(--lamp); }
+.night rect.wobbling { fill: #0000; stroke: var(--lamp); stroke-width: 1.6; }
+.night rect.lost { fill: #59444a; }
+.night .k { display: inline-block; flex: none; width: 12px; height: 13px; border-radius: 2px; margin: 0 6px 0 0; vertical-align: -1px; }
+.night .k.solid { background: var(--lamp); }
+.night .k.leaning { background: #a98a63; border: 1px solid var(--lamp); }
+.night .k.wobbling { border: 2px solid var(--lamp); }
+.night .k.lost { background: #59444a; }
+.night .key { font-size: 14px; }
+.night .key .k:not(:first-child) { margin-left: 11px; }
+.night .quiet { color: var(--soft); font-size: 14.5px; }
+.night article { background: var(--paper); color: #1b1416; padding: 16px; display: grid; gap: 5px; box-shadow: 0 0 40px #ffe9b826, 0 8px 18px #0008; }
+.night article h3 { font: 700 23px/1.1 'Literata', serif; }
+.night .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.night .opts button { background: #ecdfd2; color: inherit; min-height: 50px; padding: 6px 10px; border-radius: 6px; font-weight: 600; font-size: 15px; line-height: 1.2; }
+.night .names button { background: none; color: inherit; width: 100%; display: flex; gap: 8px; padding: 11px 0; border-bottom: 1px solid #573f47; }
+.night .names .k { margin-top: 5px; }
+.night .names small { color: var(--soft); }
+.night .names span span { display: block; font-size: 15px; }
+
+.night .oncall { background: radial-gradient(110% 340px at 50% 0, #6a4650, #0000), var(--room); gap: 16px; }
+.night time { font: 600 19px 'Hanken Grotesk', sans-serif; font-variant-numeric: tabular-nums; color: var(--lamp); }
+.night .wave { width: 100%; fill: var(--lamp); }
+.night blockquote { font: 500 25px/1.27 'Literata', serif; display: grid; gap: 10px; }
+.night .recall { font-size: 15px; color: #ead9d6; border-block: 1px solid #573f47; padding: 10px 0; }
+.night .recall b { display: block; color: var(--lamp); font-size: 14px; }
+.night .say { display: grid; gap: 9px; }
+.night .say button { background: var(--paper); color: #1b1416; padding: 11px 14px; min-height: 60px; display: grid; gap: 2px; border-radius: 4px; }
+.night .say b { font-size: 17px; line-height: 1.25; }
+.night .say span { font-size: 15px; color: #5b484d; }
+.night .say button:last-child { background: none; color: inherit; border: 1.5px dashed #b99da3; }
+.night .say button:last-child span { color: var(--soft); }
+.night .say [aria-pressed='true'] { outline: 4px solid var(--lamp); outline-offset: 2px; }
+
+.night nav { background: #150c11; border-top: 1px solid #49333b; }
+.night nav button { background: none; color: var(--soft); font-weight: 600; font-size: 15.5px; }
+.night nav [aria-current] { color: var(--lamp); box-shadow: inset 0 3px 0 var(--lamp); }
+
+@media (max-width: 380px) {
+  .night .days { gap: 4px; }
+  .night .days button { padding: 7px 4px; font-size: 13px; }
+}

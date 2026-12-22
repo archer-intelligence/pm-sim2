@@ -5,7 +5,7 @@ A single-player political simulation you play in a phone browser. You are the Pr
 
 This file is the design and build spec for **version 2, a ground-up remake**. It replaces the v1 `SPEC.md` and `PLAN.md`.
 
-**Status:** Phase 0 built, with two items waiting on the owner. See `PROGRESS.md`.
+**Status:** Phase 1 under way. See `PROGRESS.md`.
 
 ---
 
@@ -601,7 +601,7 @@ Each phase is sized for one or two sessions and ends with something playable. **
 
 ### Phase 1: Ten Weeks *(the most important phase)*
 A small, complete, *good* game: ten scripted-but-reactive weeks ending in a confidence vote.
-- [ ] Three visual directions as static screens. Owner picks one
+- [ ] Three visual directions as static screens (built). Owner picks one
 - [ ] `step()`, seeded random streams, calendar, autosave
 - [ ] Memory, commitments and the record (section 5), working for real
 - [ ] The five blocks, with more requests than time

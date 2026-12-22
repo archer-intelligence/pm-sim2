@@ -1,0 +1,99 @@
+/* Look 1: Briefing binder. Manila file, white pages, pink message slip, violet stamp-pad ink. */
+.binder {
+  --ink: #1c1a17;
+  --violet: #5a2391;
+  --pen: #23314f;
+  background: #dcb865;
+  color: var(--ink);
+  font: 16px/1.4 'Courier Prime', 'Courier New', monospace;
+}
+.binder .page { padding: 14px 14px 20px; display: grid; gap: 14px; align-content: start; }
+.binder small, .binder i { font: 500 13px/1.3 'Archivo Narrow', 'Arial Narrow', sans-serif; font-style: normal; }
+.binder h2, .binder h3, .binder p { margin: 0; }
+.binder .hand { font: 21px/1.05 'Nanum Pen Script', 'Segoe Print', cursive; color: var(--pen); }
+
+.binder header { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.binder .label { background: #fff; padding: 8px 14px 6px; border-top: 5px solid var(--violet); display: grid; box-shadow: 0 1px 2px #0004; }
+.binder .label b { font-size: 21px; line-height: 1.1; }
+.binder .due { background: none; border: 2px solid var(--ink); border-radius: 22px; min-height: 44px; padding: 0 14px; white-space: nowrap; font: 600 15px 'Archivo Narrow', sans-serif; }
+.binder .fastener { width: 220px; justify-self: center; margin: -4px 0 -26px; position: relative; z-index: 3; fill: #c9ccd1; stroke: #6d7076; stroke-width: 1; filter: drop-shadow(0 2px 1px #0004); }
+
+.binder .clipping { display: grid; grid-template-columns: 104px 1fr; gap: 12px; align-items: center; background: #f1f0ec; padding: 24px 12px 12px; rotate: -0.7deg; box-shadow: 0 2px 5px #0003;
+  clip-path: polygon(0 1%, 100% 0, 99.4% 40%, 100% 99%, 72% 98%, 40% 100%, 0 98.5%, .6% 50%); }
+.binder .clipping svg { width: 100%; fill: #3b3a38; }
+.binder .clipping .sky { fill: #cfcdc7; }
+.binder .clipping .win { fill: #cfcdc7; }
+.binder .clipping .line { fill: none; stroke: #3b3a38; stroke-width: 2.5; }
+.binder .clipping span { display: grid; gap: 4px; }
+.binder .clipping strong { font: 700 22px/1.08 'Source Serif 4', Georgia, serif; }
+
+.binder .slip { background: #f7b3c2; display: grid; gap: 6px; padding: 10px 14px 12px; margin: -4px 10px 0 34px; rotate: 0.8deg; box-shadow: 0 2px 5px #0003; }
+.binder .slip-head { font: 700 17px 'Archivo Narrow', sans-serif; border-bottom: 2px solid var(--ink); padding-bottom: 3px; }
+.binder .slip .row { display: flex; gap: 8px; align-items: baseline; border-bottom: 1px solid #1c1a1766; }
+.binder .slip .ticks { display: flex; flex-wrap: wrap; gap: 2px 12px; font: 500 14px 'Archivo Narrow', sans-serif; }
+.binder .slip .hand { font-size: 24px; }
+
+.binder .memo { position: relative; background: #fff; display: grid; gap: 8px; padding: 14px 16px 14px 40px; box-shadow: 0 2px 6px #0003; }
+.binder .memo strong { font-size: 20px; line-height: 1.15; }
+.binder .memo span:not(.stamp) { font-size: 15.5px; }
+.binder .clip { position: absolute; left: 10px; top: -10px; width: 20px; fill: none; stroke: #7d828a; stroke-width: 2.4; }
+.binder .stamp { position: absolute; right: 12px; top: 14px; rotate: -7deg; color: var(--violet); border: 3px solid; border-radius: 4px; padding: 2px 10px; font: 700 18px 'Archivo Narrow', sans-serif; opacity: .85; }
+.binder .tag { background: #fbe34d; padding: 12px 14px; font-size: 15.5px; min-height: 48px; margin: -4px 26px 0 0; box-shadow: 0 2px 4px #0003; rotate: -0.5deg; }
+
+.binder .sched { background: #fff; padding: 12px; box-shadow: 0 2px 6px #0003; display: grid; gap: 8px; }
+.binder .sched h2 { font-size: 18px; }
+.binder .days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1.5px solid var(--ink); }
+.binder .days button { background: none; min-height: 84px; padding: 5px 4px; display: grid; align-content: start; gap: 6px; border-right: 1px solid var(--ink); }
+.binder .days button:last-child { border: 0; }
+.binder .days .hand { font-size: 19px; line-height: .95; }
+.binder .days .open .hand { color: #6b675f; }
+.binder .days .open { background: repeating-linear-gradient(-45deg, #fff 0 6px, #efece4 6px 8px); }
+.binder .sched p { font-size: 15px; }
+
+.binder .main { min-height: 54px; background: var(--violet); color: #fff; font: 700 19px 'Archivo Narrow', sans-serif; text-align: center; border-radius: 4px; box-shadow: 0 3px 0 #37105f; }
+
+.binder .sheet { position: relative; background: #fff; padding: 32px 16px 18px; box-shadow: 0 2px 6px #0003; display: grid; gap: 12px; }
+.binder .tally { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; align-items: end; text-align: center; border-bottom: 2px solid; padding-bottom: 8px; }
+.binder .tally div { display: grid; justify-items: center; }
+.binder .tally b { font-size: 34px; line-height: 1.2; }
+.binder .tally .ring { font-size: 46px; line-height: 1.1; padding: 2px 12px 0; border: 3px solid var(--violet); border-radius: 52% 48% 55% 45% / 60% 52% 48% 40%; rotate: -3deg; }
+.binder .tally i { font-size: 15px; }
+.binder .need { font-size: 15.5px; }
+.binder .note { font-size: 23px; }
+.binder .open h3 { font-size: 20px; }
+.binder article.open { border: 1.5px solid var(--ink); padding: 12px; display: grid; gap: 6px; }
+.binder article ul { list-style: none; margin: 4px 0 0; padding: 0; }
+.binder article li button { width: 100%; background: none; min-height: 44px; display: flex; align-items: center; gap: 10px; border-top: 1px dotted #555; font: inherit; }
+.binder li button > i { flex: none; width: 19px; height: 19px; border: 2px solid var(--ink); }
+.binder .line { background: none; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 2px 0 10px; border-bottom: 1px solid #1c1a1755; font-size: 15.5px; }
+.binder .line span:first-child { display: grid; }
+.binder .line em { font: 600 14px 'Archivo Narrow', sans-serif; }
+.binder .line.Lost em { background: var(--ink); color: #fff; padding: 0 6px; align-self: start; }
+.binder .line .why { grid-column: 1 / -1; font-size: 15px; }
+
+.binder .callnote .stamp { position: static; justify-self: end; margin-bottom: -6px; }
+.binder dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; border-block: 1px solid; padding: 8px 0; font-size: 15.5px; }
+.binder dt { font: 600 14px/1.5 'Archivo Narrow', sans-serif; }
+.binder dd { margin: 0; }
+.binder .said { font-size: 18px; }
+.binder .callnote h2 { font-size: 17px; border-top: 2px solid; padding-top: 12px; }
+.binder .decide { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.binder .decide button { background: none; width: 100%; min-height: 52px; display: flex; gap: 12px; padding: 7px 0; }
+.binder .decide span { display: grid; gap: 2px; }
+.binder .decide b { font-size: 16.5px; line-height: 1.25; }
+.binder .decide .hand { font-size: 21px; }
+.binder .decide [aria-pressed='true'] > i { background: linear-gradient(45deg, transparent 43%, var(--violet) 43% 57%, transparent 57%), linear-gradient(-45deg, transparent 43%, var(--violet) 43% 57%, transparent 57%); }
+.binder .sign { display: flex; justify-content: flex-end; }
+.binder .sign span { border-top: 1.5px solid; width: 120px; font: 13px 'Archivo Narrow', sans-serif; padding-top: 3px; }
+
+.binder nav { background: linear-gradient(#0000, #a9822f 14px); padding: 6px 10px 0; gap: 4px; }
+.binder nav button { background: #efd694; border-radius: 9px 9px 0 0; font: 600 16px 'Archivo Narrow', sans-serif; border: 1px solid #8d6a20; border-bottom: 0; }
+.binder nav button:nth-child(2) { background: #f3c1c8; }
+.binder nav button:nth-child(3) { background: #cfd6da; }
+.binder nav button:nth-child(4) { background: #d9c8ea; }
+.binder nav [aria-current] { background: #fff !important; font-weight: 700; margin-top: -5px; box-shadow: inset 0 4px 0 var(--violet); }
+
+@media (max-width: 380px) {
+  .binder .days .hand { font-size: 17px; }
+  .binder .days button { padding: 5px 3px; }
+}

@@ -1,6 +1,6 @@
 # Progress
 
-**Now:** Phase 0 is built. Two items need the owner (below). **Next:** Phase 1, once the owner approves the plan.
+**Now:** Phase 1. Three visual directions are ready and the owner is choosing one. **Next:** the engine, memory and the five blocks, in the chosen look.
 
 **Play:** https://claude.ai/artifact/Qqaa1GHQXPkpSs4rT8P9Pw
 
@@ -15,7 +15,15 @@
   - [ ] v1 source in `legacy/`. *Needs the owner: private to public*
   - [x] New artifact, v1's left alone
   - [ ] Owner has opened the v2 page on their phone and tapped the button
-- [ ] **1. Ten Weeks**
+- [ ] **1. Ten Weeks** (plan approved 2026-12-22)
+  - [x] Three visual directions as static screens: https://claude.ai/artifact/UWQCbAFuo8zhSccJFp7fQd (slug `dec19c4c-5fec-4717-b2c0-0db4bbf30912`, source in `design/directions/`)
+  - [ ] Owner picks one
+  - [ ] `step()`, seeded random streams, calendar, autosave
+  - [ ] Memory, commitments and the record
+  - [ ] The five blocks, with more requests than time
+  - [ ] 12 written characters
+  - [ ] One bill, one whip sheet, one Question Period duel, the rail strike, about 12 events
+  - [ ] At least four endings to the final vote
 - [ ] **2. Open-ended engine and bots** (not before the owner says yes to "one more week?")
 - [ ] **3. Parliament**
 - [ ] **4. People**
@@ -41,6 +49,9 @@
 | 2026-12-22 | Zustand and Zod are not installed yet | Nothing uses them. They come in with the first code that does |
 | 2026-12-22 | Playwright is not a dependency | Cloud sessions have it preinstalled |
 | 2026-12-22 | The Phase 0 page has no visual style | The owner picks one of three directions in Phase 1 |
+| 2026-12-22 | Phase 0 merged to `main` | Owner approved. New sessions start from `main` |
+| 2026-12-22 | No look uses red, blue, orange or green as its accent | Those are party colours, and README 10.3 keeps them for parties |
+| 2026-12-22 | Names in the looks were checked against v1's hashed blocklist from outside this repo | The blocklist itself hasn't been copied: it waits on the public/private answer |
 
 ## Known issues and spec notes
 
