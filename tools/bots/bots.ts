@@ -6,6 +6,7 @@ import { allowed, dealDone } from '../../src/engine/core/step';
 import { isOut, isPaired, whipSheet } from '../../src/engine/parliament/house';
 import { question } from '../../src/engine/parliament/qp';
 import { knownMemories } from '../../src/engine/memory/memory';
+import { termMoves } from './term';
 import { hasQp, nextSlots, openAsks } from '../../src/engine/storylines/week';
 import type { Command, GameState } from '../../src/engine/types';
 
@@ -24,6 +25,7 @@ export function moves(s: GameState): Command[] {
   if (s.phase === 'vote') return [{ type: 'afterVote' }];
   if (s.phase === 'fallen') return [{ type: 'fallen', choice: 'election' }, { type: 'fallen', choice: 'resign' }];
   if (s.phase === 'over') return [];
+  if (s.term) return termMoves(s);
   const out: Command[] = [];
   for (const id of s.inbox) for (const c of content.events.find((e) => e.id === id)?.choices ?? []) if (allowed(s, c)) out.push({ type: 'choose', event: id, choice: c.id });
   for (const a of openAsks(s, content)) if (nextSlots(s, a.blocks ?? 1)) out.push({ type: 'spend', ask: a.id });
@@ -107,5 +109,5 @@ export function play(bot: BotName, seed: string, watch?: (s: GameState, c: Comma
 }
 
 /** Still Prime Minister, and not on the way out: trading your job for the bill passes it but doesn't count. */
-export const survived = (s: GameState): boolean => !['bargain', 'election', 'resigned', 'ousted'].includes(s.ending ?? '');
+export const survived = (s: GameState): boolean => !['bargain', 'election', 'resigned', 'ousted', 'second', 'toppled', 'stoodDown'].includes(s.ending ?? '');
 export const passed = (s: GameState): boolean => s.vote?.passed === true;

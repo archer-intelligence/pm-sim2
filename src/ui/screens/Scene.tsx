@@ -1,4 +1,5 @@
 import { textOf } from '../../engine/core/effects';
+import { whoOf } from '../../engine/storylines/week';
 import type { Id, Mark } from '../../engine/types';
 import { content } from '../../game';
 import { Choices } from '../parts/Choices';
@@ -15,9 +16,9 @@ export function Meeting({ id }: { id: Id }) {
   return (
     <main className="room page oncall">
       <h1>{textOf(a.label, s)}</h1>
-      <Speaker who={a.who} />
+      <Speaker who={whoOf(a, s)} />
       <div className="told"><Prose>{textOf(a.body, s)}</Prose></div>
-      <Recall who={a.who} />
+      <Recall who={whoOf(a, s)} />
       <Choices list={a.choices} pick={(choice) => act({ type: 'answer', choice })} />
     </main>
   );

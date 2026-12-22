@@ -1,3 +1,4 @@
+import { HALF } from '../config/term';
 import { QP } from '../config/tuning';
 import { applyEffects, effectsOf, textOf, type Ctx } from '../core/effects';
 import { withStream } from '../core/rng';
@@ -7,7 +8,9 @@ export const scoreOf = (v: number | ((s: GameState) => number), s: GameState): n
 
 /** The Leader of the Opposition picks three questions from what you've done and said. */
 export function setQuestions(s: GameState, c: Content): void {
-  const pool = c.questions.filter((q) => !s.asked.includes(q.id) && (!q.when || q.when(s)));
+  // After the first winter she has new material, and can come back to it.
+  const spent = (id: Id): boolean => (s.term ? s.week - (s.term.askedAt[id] ?? -99) < QP.askAgain : s.asked.includes(id));
+  const pool = c.questions.filter((q) => (q.term === true) === (s.term !== null) && !spent(q.id) && (!q.when || q.when(s)));
   const ranked = withStream(s.rng, 'events', (r) => pool.map((q) => ({ q, w: q.weight + r.float(0, 25) }))).sort((a, b) => b.w - a.w);
   const questions = ranked.slice(0, QP.questions).map((r) => r.q.id);
   s.qp = questions.length === QP.questions ? { questions, at: 0, log: [], prepped: false } : null;
@@ -37,7 +40,8 @@ export function answer(x: Ctx, stance: Stance): boolean {
   const score = scoreOf(a.score, s);
   qp.log.push({ q: id, stance, line: a.line, after: textOf(a.after, s), score });
   if (a.effects) applyEffects(x, effectsOf(a.effects, s));
-  s.asked.push(id);
+  if (s.term) s.term.askedAt[id] = s.week;
+  else s.asked.push(id);
   qp.at += 1;
   return qp.at >= qp.questions.length;
 }
@@ -47,12 +51,12 @@ export const qpTotal = (s: GameState): number => (s.qp ? s.qp.log.reduce((n, l) 
 export function finishQp(x: Ctx): { title: string; text: string } {
   const total = qpTotal(x.s);
   if (total >= QP.winAt) {
-    applyEffects(x, [{ t: 'capital', by: 4, why: 'Won Question Period' }, { t: 'support', by: 0.4 }, { t: 'add', key: 'qpWins', by: 1 }]);
+    applyEffects(x, [{ t: 'capital', by: 4, why: 'Won Question Period' }, x.s.term ? { t: 'feel', by: 0.5, half: HALF.talk, why: 'Had the better of Question Period.' } : { t: 'support', by: 0.4 }, { t: 'add', key: 'qpWins', by: 1 }]);
     return { title: 'You had the better of it', text: 'Your side is still thumping desks when you sit down. Teo sends a single thumbs-up, which from Teo is a parade.' };
   }
   if (total <= QP.loseAt) {
     applyEffects(x, [
-      { t: 'capital', by: -3, why: 'Lost Question Period' }, { t: 'support', by: -0.5 },
+      { t: 'capital', by: -3, why: 'Lost Question Period' }, x.s.term ? { t: 'feel', by: -0.6, half: HALF.talk, why: 'Had a bad Question Period.' } : { t: 'support', by: -0.5 },
       { t: 'news', outlet: 'standard', text: 'Stroud draws blood in the House', deck: 'The Prime Minister had a bad 45 minutes, and the clips are already everywhere.', weight: 45 },
     ]);
     return { title: 'That will be on the news', text: 'The benches behind you have gone quiet. Quiet is worse than heckling. Across the aisle, Stroud is already squaring her papers.' };

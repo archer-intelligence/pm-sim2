@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { CALENDAR } from '../../engine/config/tuning';
 import { textOf } from '../../engine/core/effects';
 import { frontPage } from '../../engine/media/press';
-import { eventById, hasQp, isSitting, nextSlots, openAsks, WEDNESDAY } from '../../engine/storylines/week';
+import { eventById, hasQp, isSitting, nextSlots, openAsks, WEDNESDAY, whoOf } from '../../engine/storylines/week';
 import type { Ask, GameEvent, GameState } from '../../engine/types';
 import { content } from '../../game';
 import { cx, dateOf, dayOf, inline, nameOf, plural, roleOf, T } from '../parts/bits';
@@ -43,7 +43,7 @@ export function Today() {
         </section>
 
         <section className="asks">
-          <h2>{new Set(asks.map((a) => a.who)).size + (hasQp(s) ? 1 : 0)} people want some of it</h2>
+          <h2>{new Set(asks.map((a) => whoOf(a, s))).size + (hasQp(s) ? 1 : 0)} people want some of it</h2>
           {hasQp(s) && <QpRow s={s} open={open === 'qp'} toggle={() => setOpen(open === 'qp' ? null : 'qp')} />}
           {asks.map((a) => <AskRow key={a.id} s={s} a={a} open={open === a.id} toggle={() => setOpen(open === a.id ? null : a.id)} />)}
         </section>
@@ -82,13 +82,13 @@ function AskRow({ s, a, open, toggle }: { s: GameState; a: Ask; open: boolean; t
     <div className={cx('ask', open && 'on')}>
       <button type="button" aria-expanded={open} onClick={toggle}>
         <b>{textOf(a.label, s)}</b>
-        <small>{nameOf(a.who)}{times > 0 && <em>, asking for the {ordinal(times + 1)} time</em>}{last && !a.repeats && <em>, last chance</em>}</small>
+        <small>{nameOf(whoOf(a, s))}{times > 0 && <em>, asking for the {ordinal(times + 1)} time</em>}{last && !a.repeats && <em>, last chance</em>}</small>
         <span className="cost">{plural(cost, 'day')}</span>
       </button>
       {open && (
         <div className="more">
           <p>{inline(textOf(a.pitch, s))}</p>
-          <small>{roleOf(a.who)}</small>
+          <small>{roleOf(whoOf(a, s))}</small>
           <button type="button" disabled={!slots} onClick={() => act({ type: 'spend', ask: a.id })}>{slots ? `Give it ${slots.map(dayOf).join(' and ')}` : 'Not enough days left'}</button>
         </div>
       )}

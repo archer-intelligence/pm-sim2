@@ -1,6 +1,7 @@
 import { CAPITAL } from '../config/tuning';
 import { halfLife, memoriesOf } from '../memory/memory';
-import type { Content, DomainEvent, Effect, Effects, GameState, Text } from '../types';
+import { HEAT } from '../config/term';
+import type { Content, DomainEvent, Effect, Effects, GameState, Portfolio, TermEffect, Text } from '../types';
 import { withStream } from './rng';
 
 /** The state being built by one step, the content it reads, and the events it has produced. */
@@ -18,7 +19,7 @@ function applyOne(x: Ctx, e: Effect): void {
   const { s } = x;
   switch (e.t) {
     case 'memory': {
-      if (!x.c.people[e.who]) throw new Error(`Nobody called ${e.who}`);
+      if (!x.c.people[e.who] && !(s.term && /^(mp|empty)\.\d+$/.test(e.who))) throw new Error(`Nobody called ${e.who}`);
       const memory = {
         id: nextId(s, 'm'), week: e.week ?? s.week, who: e.who, about: 'pm', kind: e.kind, weight: e.weight,
         halfLifeWeeks: halfLife(e.kind), note: e.note, facts: e.facts ?? {}, public: e.public ?? false, hidden: e.hidden ?? false,
@@ -70,5 +71,39 @@ function applyOne(x: Ctx, e: Effect): void {
     case 'reveal':
       for (const m of memoriesOf(s, e.who)) m.hidden = false;
       return;
+    default:
+      applyTerm(x, e);
+  }
+}
+
+/** Effects that only mean something once you're past the first winter. */
+function applyTerm({ s, out }: Ctx, e: TermEffect): void {
+  const t = s.term;
+  if (!t) return;
+  switch (e.t) {
+    case 'feel': t.feelings.push({ week: s.week, by: e.by, half: e.half, why: e.why, ...(e.region ? { region: e.region } : {}) }); return;
+    case 'heat': t.files[e.file] = Math.min(HEAT.max, Math.max(0, t.files[e.file] + e.by)); return;
+    case 'seat': {
+      t.seats[e.mp] = e.to;
+      if (e.to !== 'LPC') for (const p of Object.keys(t.cabinet) as Portfolio[]) if (t.cabinet[p] === e.mp) t.cabinet[p] = null;
+      return;
+    }
+    case 'cabinet': t.cabinet[e.portfolio] = e.who; return;
+    case 'story': {
+      const q = t.stories[e.id];
+      if (!q) return;
+      q.end = e.end;
+      q.ended = s.week;
+      s.later = s.later.filter((l) => !l.event.startsWith(`${e.id}.`));
+      return;
+    }
+    case 'hours': t.extraHours += e.by; return;
+    case 'sharpen': t.sharp = s.week; return;
+    case 'speed': { const b = t.bills.find((q) => q.id === e.bill); if (b) b.left = Math.max(1, b.left - e.by); return; }
+    case 'consult': { const b = t.bills.find((q) => q.id === e.bill); if (b) b.consulted = true; return; }
+    case 'end':
+      s.ending = e.ending;
+      s.phase = 'over';
+      out.push({ type: 'GameEnded', ending: e.ending });
   }
 }

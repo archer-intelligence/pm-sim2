@@ -9,7 +9,7 @@ export const asksOne: Ask[] = [
     effects: (s) => [cap(1, 'A day on the phones'), ...(['devon', 'marc', 'lucille', 'hugh'] as const).slice(s.week % 4, (s.week % 4) + 1).map((id) => mem(id, 'favour', 1.6, 'You called, and it wasn’t only about the vote.'))],
   },
   {
-    id: 'prep', who: 'teo', weeks: [2, 10], repeats: true, when: (s) => s.qp !== null && s.qp.at === 0,
+    id: 'prep', who: 'teo', weeks: [2, 999], repeats: true, when: (s) => s.qp !== null && s.qp.at === 0,
     label: 'Prep for Question Period', pitch: '“Give me a day and I’ll be Stroud. I do a very good Stroud.” He’ll tell you what she’ll open with, and hand you one good line for it.',
     body: 'He really does do a good Stroud. He has the pause and everything. You get asked the worst version of everything for ninety minutes by a man eating noodles, and by the end the answers are shorter.',
     effects: [],

@@ -13,6 +13,7 @@ export const monday = (week: number): string => weekMonday(CALENDAR.start, week 
 export const isSitting = (week: number): boolean => isSittingWeek(monday(week));
 export const WEDNESDAY = 2;
 
+export const whoOf = (a: Ask, s: GameState): Id => (typeof a.who === 'function' ? a.who(s) : a.who);
 const inWindow = (s: GameState, w: [number, number]): boolean => s.week >= w[0] && s.week <= w[1];
 
 export function eventById(c: Content, id: Id): GameEvent {
@@ -35,7 +36,7 @@ export function nextSlots(s: GameState, n: number): number[] | null {
 export function openAsks(s: GameState, c: Content): Ask[] {
   return c.asks.filter((a) => {
     const done = s.done[a.id];
-    if (done && !(a.repeats && done.week < s.week)) return false;
+    if (done && !(a.repeats && s.week - done.week >= (a.every ?? 1))) return false;
     return inWindow(s, a.weeks) && (!a.when || a.when(s));
   });
 }
@@ -85,7 +86,7 @@ export function closeWeek(x: Ctx): void {
   const refused = openAsks(s, c).filter((a) => a.unmet).map((a) => {
     const times = (s.ignored[a.id] = (s.ignored[a.id] ?? 0) + 1);
     applyEffects(x, a.unmet?.(times, s) ?? []);
-    return { who: a.who, label: textOf(a.label, s), times };
+    return { who: whoOf(a, s), label: textOf(a.label, s), times };
   });
 
   if (hasQp(s)) {

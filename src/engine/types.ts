@@ -1,8 +1,11 @@
 // Everything in GameState is plain data. Content (below) may hold functions; it is never saved.
 import type { RngState } from './core/rng';
+import type { AdviceLine, Gamble, Sendable, Term, TermCommand, TermContent, TermEffect, Topic } from './types-term';
+
+export * from './types-term';
 
 export type Id = string;
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 export type StreamName = 'events' | 'polls' | 'whip' | 'house';
 
 // ---------- Memory ----------
@@ -54,7 +57,7 @@ export interface Statement {
 
 // ---------- State ----------
 
-export type Phase = 'week' | 'scene' | 'qp' | 'wrap' | 'vote' | 'fallen' | 'over';
+export type Phase = 'week' | 'scene' | 'qp' | 'wrap' | 'vote' | 'fallen' | 'over' | 'agenda' | 'division' | 'campaign' | 'results';
 
 export type Scene =
   | { kind: 'ask'; id: Id }
@@ -105,9 +108,12 @@ export interface GameState {
   wrap: Wrap | null;
   vote: VoteResult | null;
   ending: Id | null;
+  /** The mandate after the first winter. Null until you've survived it. */
+  term: Term | null;
 }
 
 export type Command =
+  | TermCommand
   | { type: 'choose'; event: Id; choice: Id }
   | { type: 'spend'; ask: Id }
   | { type: 'answer'; choice: Id }
@@ -131,6 +137,7 @@ export type DomainEvent =
 // ---------- Effects ----------
 
 export type Effect =
+  | TermEffect
   | { t: 'memory'; who: Id; kind: MemoryKind; weight: number; note: string; facts?: Record<string, string | number>; public?: boolean; hidden?: boolean; week?: number }
   | { t: 'capital'; by: number; why: string }
   | { t: 'support'; by: number }
@@ -175,7 +182,7 @@ export interface Mp {
 }
 
 export interface Deal { id: Id; label: string; hint: string; block?: boolean; capital?: number; when?: When; after: Text; effects: Effects }
-export interface Choice { id: Id; label: string; hint: string; when?: When; capital?: number; after: Text; effects: Effects }
+export interface Choice { id: Id; label: string; hint: string; when?: When; capital?: number; after: Text; effects: Effects; gamble?: Gamble }
 
 export interface GameEvent {
   id: Id;
@@ -189,13 +196,17 @@ export interface GameEvent {
   title: Text;
   body: Text;
   advice?: { who: Id; line: string }[];
+  /** After the first winter: four people guess at whether a gamble will work. */
+  counsel?: { topic: Topic; lines: AdviceLine[] };
+  /** May come around again after this many weeks. */
+  every?: number;
   choices: Choice[];
   ifIgnored: { after: Text; effects: Effects };
 }
 
 export interface Ask {
   id: Id;
-  who: Id;
+  who: Id | ((s: GameState) => Id);
   weeks: [number, number];
   when?: When;
   label: Text;
@@ -203,6 +214,10 @@ export interface Ask {
   blocks?: number;
   /** Can be done again in a later week. */
   repeats?: boolean;
+  /** Weeks before it can come up again. */
+  every?: number;
+  /** A minister can go instead of you. */
+  send?: Sendable | ((s: GameState) => Sendable | null);
   body: Text;
   /** With choices: a scene. Without: `effects` apply at once. */
   choices?: Choice[];
@@ -211,9 +226,9 @@ export interface Ask {
   unmet?: (times: number, s: GameState) => Effect[];
 }
 
-export interface Question { id: Id; topic: string; when?: When; weight: number; q: Text; answers: { stance: Stance; line: string; after: Text; score: number | ((s: GameState) => number); effects?: Effects }[] }
+export interface Question { term?: boolean; id: Id; topic: string; when?: When; weight: number; q: Text; answers: { stance: Stance; line: string; after: Text; score: number | ((s: GameState) => number); effects?: Effects }[] }
 /** `lead` puts it ahead of the other ordinary news in the week it's about. */
-export interface Filler { outlet: Id; when: When; lead?: boolean; text: string; deck: string }
+export interface Filler { term?: boolean; outlet: Id; when: When; lead?: boolean; text: string; deck: string }
 export interface Ending { id: Id; title: string; text: Text }
 
 export interface Content {
@@ -230,4 +245,5 @@ export interface Content {
   /** How each of the twelve remembers you, and what lasted. */
   epilogue: Record<Id, (s: GameState) => string>;
   legacy: (s: GameState) => string[];
+  term: TermContent;
 }

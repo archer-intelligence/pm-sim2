@@ -5,7 +5,7 @@ import { allowed } from '../src/engine/core/step';
 import type { Effect, GameState } from '../src/engine/types';
 import { content, step } from '../src/game';
 import { moves, play } from '../tools/bots/bots';
-import { BLOCKED_PERSON_HASHES, BLOCKED_RIDING_HASHES } from './blocklist';
+import { BLOCKED_PERSON_HASHES, BLOCKED_RIDING_HASHES } from '../src/content/term/blocklist';
 
 /** States from the middle of many different games, so content is tested in situations that really happen. */
 const samples: GameState[] = [];

@@ -42,7 +42,7 @@ const tests: Record<string, (s: GameState) => boolean> = {
   voteDone: (s) => s.week >= 10 && !is(s, 'pulled'),
 };
 
-export const base: Content = {
+export const base: Omit<Content, 'term'> = {
   people, mps, questions, filler, outlets, tests, endings, opening, epilogue, legacy,
   events: [...early, ...middle, ...late],
   asks: [...asksOne, ...asksTwo, ...asksThree],

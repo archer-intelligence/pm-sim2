@@ -1,14 +1,26 @@
 import { CALENDAR, HOUSE } from '../config/tuning';
 import { caucusHolds, holdVote, isOut, isPaired, ndpVote, rollEstimates } from '../parliament/house';
 import { answer, finishQp } from '../parliament/qp';
-import { closeWeek, eventById, hasQp, nextSlots, openAsks, openWeek, WEDNESDAY } from '../storylines/week';
-import type { Choice, Command, Content, DomainEvent, GameState, Id, Mark, Text } from '../types';
+import { closeWeek, eventById, hasQp, nextSlots, openAsks, openWeek, WEDNESDAY, whoOf } from '../storylines/week';
+import { judge } from '../people/advisors';
+import { closeTermWeek, nextTermWeek } from '../term/mandate';
+import type { Choice, Command, Content, DomainEvent, GameEvent, GameState, Id, Mark } from '../types';
 import { applyEffects, effectsOf, textOf, type Ctx } from './effects';
+import { runTerm } from './step-term';
 
 /** The whole game: a state and a command in, a new state out. A command that isn't allowed changes nothing. */
 export function step(state: GameState, command: Command, c: Content): { state: GameState; events: DomainEvent[] } {
-  const x: Ctx = { s: structuredClone(state), c, out: [] };
+  const x: Ctx = { s: copy(state), c, out: [] };
   return run(x, command) ? { state: x.s, events: x.out } : { state, events: [] };
+}
+
+/** The state is plain data, so this is all a copy needs. Several times quicker than structuredClone. */
+function copy<T>(v: T): T {
+  if (typeof v !== 'object' || v === null) return v;
+  if (Array.isArray(v)) return v.map(copy) as T;
+  const out: Record<string, unknown> = {};
+  for (const k in v) out[k] = copy(v[k]);
+  return out as T;
 }
 
 export const allowed = (s: GameState, ch: Pick<Choice, 'when' | 'capital'>): boolean => (!ch.when || ch.when(s)) && s.capital >= (ch.capital ?? 0);
@@ -24,7 +36,7 @@ function run(x: Ctx, cmd: Command): boolean {
       s.inbox = s.inbox.filter((id) => id !== e.id);
       s.done[e.id] = { week: s.week, choice: ch.id };
       const who = typeof e.speaker === 'function' ? e.speaker(s) : e.speaker;
-      take(x, ch, textOf(e.title, s), who);
+      take(x, ch, textOf(e.title, s), who, e);
       return true;
     }
     case 'spend': {
@@ -37,11 +49,12 @@ function run(x: Ctx, cmd: Command): boolean {
         s.scene = { kind: 'ask', id: ask.id };
         s.phase = 'scene';
       } else {
-        const text = textOf(ask.body, s);
+        // Who and what this was, before it changes anything.
+        const [title, text, who] = [textOf(ask.label, s), textOf(ask.body, s), whoOf(ask, s)];
         applyEffects(x, effectsOf(ask.effects ?? [], s));
         if (ask.id === 'phones') rollEstimates(s, c, HOUSE.estimateNoiseSharp);
         if (ask.id === 'prep' && s.qp) s.qp.prepped = true;
-        show(x, textOf(ask.label, s), text, ask.who);
+        show(x, title, text, who);
       }
       return true;
     }
@@ -52,7 +65,7 @@ function run(x: Ctx, cmd: Command): boolean {
       const ch = ask?.choices?.find((k) => k.id === cmd.choice);
       if (!ask || !ch || !allowed(s, ch)) return false;
       s.done[ask.id] = { week: s.week, choice: ch.id };
-      take(x, ch, textOf(ask.label, s), ask.who);
+      take(x, ch, textOf(ask.label, s), whoOf(ask, s));
       return true;
     }
     case 'deal': {
@@ -87,11 +100,15 @@ function run(x: Ctx, cmd: Command): boolean {
       return true;
     case 'endWeek':
       if (s.phase !== 'week') return false;
-      closeWeek(x);
+      if (s.term) {
+        closeTermWeek(x, false);
+        if (phaseOf(s) === 'week') s.phase = 'wrap';
+      } else closeWeek(x);
       return true;
     case 'nextWeek':
       if (s.phase !== 'wrap') return false;
-      nextWeek(x);
+      if (s.term) nextTermWeek(x);
+      else nextWeek(x);
       return true;
     case 'afterVote':
       if (s.phase !== 'vote' || !s.vote) return false;
@@ -100,10 +117,19 @@ function run(x: Ctx, cmd: Command): boolean {
       return true;
     case 'fallen':
       if (s.phase !== 'fallen') return false;
-      finish(x, cmd.choice === 'election' ? 'election' : 'resigned');
+      if (s.term && cmd.choice === 'election') {
+        s.phase = 'campaign';
+        s.flags.fell = true;
+        return true;
+      }
+      finish(x, cmd.choice === 'election' ? 'election' : s.term ? 'stoodDown' : 'resigned');
       return true;
+    default:
+      return runTerm(x, cmd, show);
   }
 }
+/** A closing week can end the game, which the type checker can't see from here. */
+const phaseOf = (s: GameState): GameState['phase'] => s.phase;
 
 export const dealDone = (s: GameState, mp: Id, deal: Id): boolean => s.done[`${mp}/${deal}`] !== undefined;
 
@@ -112,15 +138,20 @@ function useSlots(s: GameState, slots: number[], label: string): void {
 }
 
 /** Say what happened, then let it happen, so the text reads the world as it was. */
-function take(x: Ctx, ch: { after: Text; effects: Choice['effects']; capital?: number; label: string }, title: string, who: Id | null): void {
-  const text = textOf(ch.after, x.s);
-  const effects = effectsOf(ch.effects, x.s);
+function take(x: Ctx, ch: Pick<Choice, 'after' | 'effects' | 'capital' | 'label' | 'gamble'> & { id?: Id }, title: string, who: Id | null, e?: GameEvent): void {
+  const { s, c } = x;
+  // A gamble was settled when the event arrived. The advisors were guessing at this.
+  const won = ch.gamble && e ? s.term?.counsel[e.id]?.rolls[ch.id ?? ''] === true : null;
+  const went = ch.gamble && won !== null ? (won ? ch.gamble.good : ch.gamble.bad) : null;
+  const text = [textOf(ch.after, s), went ? textOf(went.after, s) : ''].filter(Boolean).join('\n\n');
+  const effects = [...effectsOf(ch.effects, s), ...(went ? effectsOf(went.effects, s) : [])];
   if (ch.capital) applyEffects(x, [{ t: 'capital', by: -ch.capital, why: `Spent it: ${ch.label}` }]);
   applyEffects(x, effects);
-  show(x, title, text, who);
+  if (e && ch.id) judge(s, c, e, ch.id);
+  if (phaseOf(s) !== 'over') show(x, title, text, who);
 }
 
-function show({ s, out }: Ctx, title: string, text: string, who: Id | null): void {
+export function show({ s, out }: Ctx, title: string, text: string, who: Id | null): void {
   const marks = out.flatMap((e): Mark[] => {
     if (e.type === 'MemoryMade') return e.memory.hidden ? [] : [{ kind: 'memory', who: e.memory.who, note: e.memory.note, warm: e.memory.weight > 0 }];
     if (e.type === 'PromiseMade') return [{ kind: 'promise', who: e.commitment.to, text: e.commitment.text, due: e.commitment.due }];

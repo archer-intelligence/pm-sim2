@@ -55,7 +55,7 @@ export const OPINION = { start: 36.5, home: 33, pull: 0.08, oppGap: 73, weeklyWe
 
 export const EVENTS = { perWeek: 3 } as const;
 
-export const QP = { questions: 3, prepBonus: 1, winAt: 2, loseAt: -2, skipSupport: -0.25 } as const;
+export const QP = { questions: 3, prepBonus: 1, winAt: 2, loseAt: -2, skipSupport: -0.25, askAgain: 26 } as const;
 
 /** If the bill is shelved or lost, whether your own caucus still wants you. */
 export const CAUCUS = { maxPlot: 4, minCapital: 25, maxRestless: 2 } as const;
