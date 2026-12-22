@@ -36,14 +36,17 @@ The design is in `README.md`. Where the build stands is in `PROGRESS.md`. The ru
 - **v1 play link, never publish to it:** https://claude.ai/artifact/BL9DgrqvV2FCqcUFX2WCoC (slug `53a7954d-5c3f-42c8-b3fe-fa8d97a9e95b`).
 - **v1 code** is in a separate **private** repo, `archer-intelligence/pm-sim`. This repo is **public**. The owner agreed (2026-12-22) to reuse v1 pieces here: bring over only what's used, not v1 as a whole or its docs.
 - **Look:** Night. Styles in `src/ui/styles/`, original in `design/directions/night.*`.
-- **Writing:** all in `src/content/base/`. Bots in `tools/bots/`.
+- **Writing:** the winter in `src/content/base/`, everything after it in `src/content/term/`. Bots in `tools/bots/`.
+- **After the winter** (`state.term` is set): engine in `src/engine/{term,parliament,people,elections}/`, screens in `src/ui/term/`, numbers in `src/engine/config/term.ts`.
 
 ## Commands
 
 - `npm test`: unit tests and source rules (engine purity, 400-line limit, no `viewport-fit`)
 - `npm run build`, then `npm run size`: type check, build, first-load limit
-- `npm run phone`: after a build, plays a whole game by tapping at 390 and 360 wide, tests reload, and saves pictures to `shots/`. Needs a Claude Code cloud session, so it isn't in CI
+- `npm run phone`: after a build, plays the winter and the mandate by tapping at 390 and 360 wide, tests reload, and saves pictures to `shots/`. Needs a Claude Code cloud session, so it isn't in CI
 - `npm run balance -- 100`: plays games with each bot and prints who survives. `npx tsx tools/diagnose.ts careful 20` shows the averages behind it
+- `npm run balance:mandate -- 24`: the same from April to the election. Add `hung` for the minority start
+- `npm run audit`: tries every choice in many games, about 90 seconds, and flags ones that are nearly always right. `npm run audit -- budget cards` checks only those scenes
 
 ## Deploying
 

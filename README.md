@@ -5,7 +5,7 @@ A single-player political simulation you play in a phone browser. You are the Pr
 
 This file is the design and build spec for **version 2, a ground-up remake**. It replaces the v1 `SPEC.md` and `PLAN.md`.
 
-**Status:** Phase 1 is built and waiting on the owner's playtest. See `PROGRESS.md`.
+**Status:** Phases 1 to 4 are built and waiting on the owner's playtest. See `PROGRESS.md`.
 
 ---
 
@@ -612,20 +612,21 @@ A small, complete, *good* game: ten scripted-but-reactive weeks ending in a conf
 **Done when:** two playthroughs go differently for reasons the owner can explain, and the answer to "one more week?" is yes. **Do not start Phase 2 until then.**
 
 ### Phase 2: The open-ended engine and bots
-- [ ] Seasons, agendas, folded quiet weeks, capital
-- [ ] Full 343-seat House and generated MPs, senators, premiers
-- [ ] Storyline runner with state and branching
-- [ ] All bots, `npm run balance`, `npm run audit`
+- [x] Seasons, agendas, folded quiet weeks, capital
+- [x] Full 343-seat House and generated MPs, premiers
+- [ ] Generated senators (for now the Senate speaks through one written senator)
+- [x] Storyline runner with state and branching
+- [x] All bots, `npm run balance`, `npm run audit`
 
 ### Phase 3: Parliament
-- [ ] Full bill path, drafting, House hours, committees, the Senate, supply, confidence
-- [ ] Minority deals, opposition days, private members' bills, prorogation
-- [ ] Two storylines
+- [x] Full bill path, drafting, House hours, committees, the Senate, supply, confidence
+- [x] Minority deals, opposition days, private members' bills, prorogation
+- [x] Two storylines (the ferry papers, votes at sixteen)
 
 ### Phase 4: People
-- [ ] Cabinet building, shuffles, delegation, factions, rivals with plans, floor-crossing
-- [ ] Four advisors with bias, skill and a track record
-- [ ] Two storylines
+- [x] Cabinet building, shuffles, delegation, factions, rivals with plans, floor-crossing
+- [x] Four advisors with bias, skill and a track record
+- [x] Two storylines (the long lunch, the far side of the aisle)
 
 ### Phase 5: Voters
 - [ ] Blocs, ridings, goodwill and grievance decay, moving issue ownership, turnout
